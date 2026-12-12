@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Braille Input Method</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // 提前应用已保存主题，避免首屏闪烁
+  (function () {
+    try {
+      var t = localStorage.getItem('braille-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>盲文中介多语种混合输入</h1>
+    <p class="sub">六点盲文 · 13键点击或滑动输入 · 多语种混合候选</p>
+  </div>
+  <div class="topbar-side">
+    <div class="theme-switch" id="themeSwitch" role="group" aria-label="主题">
+      <button type="button" class="theme-btn" data-theme="light">浅色</button>
+      <button type="button" class="theme-btn" data-theme="dark">深色</button>
+      <button type="button" class="theme-btn" data-theme="system">跟随系统</button>
+    </div>
+    <div class="langs" id="langs" aria-label="启用语种"></div>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="panel output" aria-label="输出">
+    <div class="layer">
+      <span class="layer-tag">盲文</span>
+      <div class="braille-line" id="brailleLine"></div>
+    </div>
+    <div class="layer">
+      <span class="layer-tag">明文</span>
+      <div class="text-line" id="textLine" aria-live="polite"></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="panel candidates" aria-label="候选">
+    <div class="panel-head">
+      <span>候选</span>
+      <span class="muted" id="candidateHint">← → 选择 · 实体键盘回车上屏</span>
+    </div>
+    <div class="candidate-list" id="candidateList"></div>
+  </section>
+
+  <section class="panel voices-panel" id="voicePanel" aria-label="朗读语音" hidden>
+    <div class="panel-head">
+      <span>朗读语音</span>
+      <span class="muted" id="voiceCount"></span>
+    </div>
+    <div class="voice-list" id="voiceList"></div>
+  </section>
+
+  <section class="panel keyboard-panel" aria-label="键盘">
+    <div class="panel-head">
+      <span>5×3 键盘</span>
+      <div class="tools">
+        <button type="button" class="tool" id="btnBackspace">删除</button>
+        <button type="button" class="tool" id="btnClear">清空</button>
+        <button type="button" class="tool is-on" id="btnDiagram" aria-pressed="true">隐藏示意</button>
+        <button type="button" class="tool" id="btnSpeech" aria-pressed="false">朗读</button>
+        <button type="button" class="tool is-on" id="btnLabels" aria-pressed="true">明文</button>
+      </div>
+    </div>
+    <div class="keyboard" id="keyboard"></div>
+    <p class="hint" id="keyboardHint"><b>数据键</b>点击或四向滑动输入；<b>回车键</b>点击插入换行、四向滑动移动盲文光标；<b>模式键</b>点击切明盲，四向滑动切优先语种。</p>
+  </section>
+
+  <section class="panel diagram-panel" id="diagramPanel" aria-label="盲文键盘示意图">
+    <div class="panel-head">
+      <span>盲文键盘示意图</span>
+      <span class="muted">中央为点击，四向为对应方向滑动</span>
+    </div>
+    <div class="keyboard diagram" id="brailleDiagram"></div>
+  </section>
+</main>
+
+<script src="core/data.js"></script>
+<script src="core/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
