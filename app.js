@@ -71,10 +71,51 @@
   var liveUtterances = [];
   var voiceSignature = '';
   var voiceWarned = {}; // 已提示过「缺少对应语种语音」的语种
+  var lastSpeech = null; // 最近一次朗读：原文、代表汉字/读音词、所用音色
+  var DISABLED_VOICES_KEY = 'braille-disabled-voices';
+  var disabledVoices = {}; // voiceKey -> true，用户手动停用的音色
+
+  function voiceKey(voice) {
+    return (voice.name || '') + '|' + (voice.lang || '');
+  }
+
+  function isVoiceDisabled(voice) {
+    return !!disabledVoices[voiceKey(voice)];
+  }
+
+  function enabledVoices() {
+    return availableVoices.filter(function (v) { return !isVoiceDisabled(v); });
+  }
+
+  function saveDisabledVoices() {
+    try {
+      localStorage.setItem(DISABLED_VOICES_KEY, JSON.stringify(Object.keys(disabledVoices)));
+    } catch (e) {}
+  }
+
+  function loadDisabledVoices() {
+    try {
+      var list = JSON.parse(localStorage.getItem(DISABLED_VOICES_KEY) || '[]');
+      if (Object.prototype.toString.call(list) === '[object Array]') {
+        list.forEach(function (key) { disabledVoices[key] = true; });
+      }
+    } catch (e) {}
+  }
+
+  function toggleVoice(voice) {
+    var key = voiceKey(voice);
+    if (disabledVoices[key]) delete disabledVoices[key];
+    else disabledVoices[key] = true;
+    saveDisabledVoices();
+    voiceSignature = '';
+    render();
+  }
+
   function loadVoices() {
     if (!window.speechSynthesis) return;
     availableVoices = window.speechSynthesis.getVoices() || [];
     if (typeof renderVoices === 'function') renderVoices();
+    if (el.status) render();
   }
   if (window.speechSynthesis) {
     loadVoices();
@@ -225,10 +266,7 @@
             notice = displayMode === 'plaintext' ? '已切换为明文键面' : '已切换为盲文键面';
           } else {
             var code = modeTargets()[dir];
-            if (code) {
-              setPreferred(code);
-              notice = '优先显示语种：' + DATA.profiles[code].name + '（' + code + '）';
-            }
+            if (code) setPreferred(code);
           }
           render();
         }, true);
@@ -416,7 +454,7 @@
     collect(view.committedBraille, false);
     collect(view.buffer, true);
     if (!parts.length) {
-      el.brailleLine.innerHTML = '<span class="placeholder">盲文字符串</span>';
+      el.brailleLine.innerHTML = '<span class="placeholder">按下键盘输入盲符后，这里显示盲文字符串</span>';
       return;
     }
     var cursor = view.cursor;
@@ -439,7 +477,7 @@
   function renderText(view) {
     el.textLine.innerHTML = '';
     if (!view.committedText && !view.preview) {
-      el.textLine.innerHTML = '<span class="placeholder">明文字符串</span>';
+      el.textLine.innerHTML = '<span class="placeholder">候选区域选中上屏后，这里显示明文字符串</span>';
       return;
     }
     if (view.committedText) {
@@ -460,7 +498,7 @@
   function renderCandidates(view) {
     el.candidateList.innerHTML = '';
     if (!view.candidates.length) {
-      el.candidateList.innerHTML = '<p class="empty">按下方键盘输入盲符后，这里显示各语种候选</p>';
+      el.candidateList.innerHTML = '<p class="empty">按下键盘输入盲符后，这里显示各语种候选</p>';
       return;
     }
     view.candidates.forEach(function (cand, index) {
@@ -504,20 +542,65 @@
     });
   }
 
+  // 朗读与音色两行提示
+  function speechStatusLines() {
+    var supported = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+    var usable = enabledVoices();
+    if (!supported) {
+      return { speech: '朗读：不可用（当前浏览器不支持语音合成）', voice: '音色：—' };
+    }
+    if (!speechEnabled) {
+      var voiceState;
+      if (!availableVoices.length) voiceState = '未检测到可用语音';
+      else if (!usable.length) voiceState = '全部 ' + availableVoices.length + ' 个已停用';
+      else if (usable.length < availableVoices.length) {
+        voiceState = '可用 ' + usable.length + ' / ' + availableVoices.length + ' 个';
+      } else voiceState = '可用 ' + usable.length + ' 个';
+      return {
+        speech: '朗读：已关闭（点击工具栏「朗读」开启）',
+        voice: '音色：' + voiceState
+      };
+    }
+    if (lastSpeech) {
+      var content = lastSpeech.raw === lastSpeech.spoken
+        ? lastSpeech.raw
+        : lastSpeech.raw + ' → ' + lastSpeech.spoken;
+      return {
+        speech: '朗读：' + content,
+        voice: '音色：' + lastSpeech.voiceName +
+          (lastSpeech.voiceLang ? '（' + lastSpeech.voiceLang + '）' : '') +
+          (lastSpeech.matched ? '' : ' · 非目标语种音色')
+      };
+    }
+    var voiceLine;
+    if (!availableVoices.length) voiceLine = '音色：系统未检测到可用语音';
+    else if (!usable.length) voiceLine = '音色：所有音色均已停用，请在「朗读语音」中启用至少一个';
+    else if (usable.length < availableVoices.length) {
+      voiceLine = '音色：可用 ' + usable.length + ' / ' + availableVoices.length + ' 个';
+    } else voiceLine = '音色：可用 ' + usable.length + ' 个';
+    return { speech: '朗读：已开启（选词上屏时朗读所选明文）', voice: voiceLine };
+  }
+
   function renderStatus(view) {
     var p = DATA.profiles[preferred];
-    var parts = [/*'优先：' + p.name + '（' + preferred + '）'*/];
-    if (speechEnabled) parts.push('朗读开');
-    if (view.numberMode) parts.push('数字号已开启：按数字格输入数字，空格结束');
+    var info = speechStatusLines();
+    var lines = [
+      info.speech,
+      info.voice,
+      '优先：' + p.name + '（' + preferred + '）'
+    ];
+    var extras = [];
+    if (view.numberMode) extras.push('数字号已开启：按数字格输入数字，空格结束');
     if (view.candidates.length) {
-      parts.push('候选 ' + (view.selection + 1) + ' / ' + view.candidates.length);
-      if (view.previewLabel) parts.push('回车上屏「' + view.previewLabel + '」');
+      extras.push('候选 ' + (view.selection + 1) + ' / ' + view.candidates.length);
+      if (view.previewLabel) extras.push('回车上屏「' + view.previewLabel + '」');
     }
     if (notice) {
-      parts.push(notice);
+      extras.push(notice);
       notice = '';
     }
-    el.status.textContent = parts.join(' · ');
+    if (extras.length) lines.push(extras.join(' · '));
+    el.status.textContent = lines.join('\n');
   }
 
   function render() {
@@ -538,7 +621,7 @@
     renderVoices();
   }
 
-  // 朗读信息栏：仅在开启朗读时显示当前可用语音
+  // 朗读信息栏：仅在开启朗读时显示当前可用语音，可逐条停用/启用
   function renderVoices() {
     if (!el.voicePanel || !el.voiceList) return;
     if (!speechEnabled) {
@@ -549,10 +632,13 @@
       return;
     }
     el.voicePanel.hidden = false;
+    var usable = enabledVoices();
+    el.voiceCount.textContent = usable.length === availableVoices.length
+      ? availableVoices.length + ' 个'
+      : '可用 ' + usable.length + ' / ' + availableVoices.length + ' 个';
     var sig = availableVoices.map(function (v) {
-      return v.name + '|' + v.lang + '|' + (v.default ? 1 : 0);
+      return voiceKey(v) + '|' + (v.default ? 1 : 0) + '|' + (isVoiceDisabled(v) ? 1 : 0);
     }).join(';');
-    el.voiceCount.textContent = availableVoices.length + ' 个';
     if (sig === voiceSignature) return; // 语音列表未变化则不重建
     voiceSignature = sig;
     el.voiceList.innerHTML = '';
@@ -561,8 +647,9 @@
       return;
     }
     availableVoices.forEach(function (v) {
+      var disabled = isVoiceDisabled(v);
       var row = document.createElement('div');
-      row.className = 'voice-item';
+      row.className = 'voice-item' + (disabled ? ' is-disabled' : '');
       var name = document.createElement('span');
       name.className = 'voice-name';
       name.textContent = v.name;
@@ -570,8 +657,16 @@
       var lang = document.createElement('span');
       lang.className = 'voice-lang';
       lang.textContent = v.lang + (v.default ? ' · 默认' : '');
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'voice-toggle';
+      toggle.textContent = disabled ? '启用' : '停用';
+      toggle.title = disabled ? '点击启用该朗读音色' : '点击停用该朗读音色';
+      toggle.setAttribute('aria-pressed', disabled ? 'false' : 'true');
+      toggle.addEventListener('click', function () { toggleVoice(v); });
       row.appendChild(name);
       row.appendChild(lang);
+      row.appendChild(toggle);
       el.voiceList.appendChild(row);
     });
   }
@@ -621,16 +716,17 @@
     return VOICE_LANGS[base] ? base : '';
   }
 
-  // 单个语种对应的已安装语音：先精确匹配语言代码，再按同语系前缀匹配
+  // 单个语种对应的已安装语音：先精确匹配语言代码，再按同语系前缀匹配（跳过用户停用的音色）
   function matchVoice(code) {
     var target = (VOICE_LANGS[code] || code || '').toLowerCase();
     if (!target) return null;
     var base = target.split('-')[0];
-    var exact = availableVoices.filter(function (v) {
+    var usable = enabledVoices();
+    var exact = usable.filter(function (v) {
       return (v.lang || '').toLowerCase() === target;
     });
     if (exact.length) return exact[0];
-    var prefix = availableVoices.filter(function (v) {
+    var prefix = usable.filter(function (v) {
       return (v.lang || '').toLowerCase().indexOf(base) === 0;
     });
     return prefix[0] || null;
@@ -638,7 +734,7 @@
 
   // 候选语种中优先「优先显示语种」，避免多语种候选落到无关语音（如法语读成英语）
   function pickVoice(langs) {
-    var all = availableVoices;
+    var all = enabledVoices();
     if (!all.length) return { voice: null, lang: langs[0], matched: false };
     var order = langs.slice();
     var pi = order.indexOf(preferred);
@@ -679,18 +775,33 @@
       window.setTimeout(function () { doSpeak(text, langs, (tries || 0) + 1); }, 100);
       return;
     }
+    // 系统有音色但全部被用户停用：不发声，状态行提示
+    if (availableVoices.length && !enabledVoices().length) {
+      lastSpeech = null;
+      render();
+      return;
+    }
     var picked = pickVoice(langs);
     var voice = picked.voice;
     var langCode = picked.lang || langs[0];
     // 读音词跟随实际语音的语种：用英语音色时标点读成英语单词
     var sayCode = codeOfVoice(voice) || langCode;
-    var utterance = new window.SpeechSynthesisUtterance(speechText(text, sayCode));
+    var spoken = speechText(text, sayCode);
+    var utterance = new window.SpeechSynthesisUtterance(spoken);
     utterance.lang = VOICE_LANGS[langCode] || langCode;
     if (voice) {
       utterance.voice = voice;
       utterance.lang = voice.lang;
     }
     utterance.rate = 0.95;
+    lastSpeech = {
+      raw: text,
+      spoken: spoken,
+      voiceName: voice ? voice.name : '浏览器默认音色',
+      voiceLang: voice ? voice.lang : '',
+      matched: picked.matched
+    };
+    render();
     utterance.onend = utterance.onerror = function (e) {
       var i = liveUtterances.indexOf(utterance);
       if (i >= 0) liveUtterances.splice(i, 1);
@@ -791,6 +902,7 @@
     el.voiceCount = $('voiceCount');
     el.themeSwitch = $('themeSwitch');
 
+    loadDisabledVoices();
     try {
       var saved = localStorage.getItem(THEME_KEY);
       if (saved === 'light' || saved === 'dark' || saved === 'system') theme = saved;
@@ -816,15 +928,9 @@
     if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
       el.btnSpeech.addEventListener('click', function () {
         speechEnabled = !speechEnabled;
+        lastSpeech = null;
         if (!speechEnabled) window.speechSynthesis.cancel();
-        if (speechEnabled) {
-          loadVoices();
-          notice = availableVoices.length
-            ? '朗读已开启（可用语音 ' + availableVoices.length + ' 个），选词上屏时朗读所选明文'
-            : '朗读已开启，但系统暂无可用语音，请检查系统语音包';
-        } else {
-          notice = '朗读已关闭';
-        }
+        else loadVoices();
         render();
       });
     } else {

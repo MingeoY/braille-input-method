@@ -324,6 +324,9 @@ body {
   margin-top: 4px;
   color: var(--muted);
   font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-line;
+  word-break: break-word;
 }
 
 /* ---------- 候选 ---------- */
@@ -622,6 +625,7 @@ body {
 .voice-item:nth-child(odd) { background: var(--surface-3); }
 
 .voice-name {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -633,6 +637,25 @@ body {
   flex: none;
   color: var(--text-soft);
   font-size: 11px;
+}
+
+.voice-item.is-disabled { opacity: 0.55; }
+.voice-item.is-disabled .voice-name { text-decoration: line-through; }
+
+.voice-toggle {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.voice-toggle:hover {
+  border-color: var(--border-hover);
+  color: var(--ink);
 }
 
 /* ---------- 桌面 ---------- */
