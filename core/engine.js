@@ -209,14 +209,20 @@
         }
 
         var cell = buffer[0];
-        if (profile.cells && profile.cells[cell] !== undefined && profile.cells[cell] !== null) {
-          push({
-            kind: 'text',
-            text: profile.cells[cell],
-            to: 1,
-            lang: code,
-            langs: [code],
-            order: i
+        var cellValue = profile.cells && profile.cells[cell];
+        if (cellValue !== undefined && cellValue !== null) {
+          // 同一格有多个合法输出时（如西语 ⠢ = ¿/?、日语 ⠖ = ヱ/！）全部列为候选
+          var cellTexts = Object.prototype.toString.call(cellValue) === '[object Array]'
+            ? cellValue : [cellValue];
+          cellTexts.forEach(function (text) {
+            push({
+              kind: 'text',
+              text: text,
+              to: 1,
+              lang: code,
+              langs: [code],
+              order: i
+            });
           });
         }
         // ja 等语种的 marks 全是变音前缀：单独输入不进候选，待后续假名组合
@@ -384,12 +390,16 @@
     /* ja 等固定多格组合 */
     collectSequences: function (profile, code, order, buffer, push) {
       var seqs = profile.sequences;
-      for (var len = 3; len >= 2; len--) {
+      for (var len = 4; len >= 2; len--) {
         var key = buffer.slice(0, len);
         if (key.length < len) continue;
-        if (seqs[key] !== undefined) {
-          push({ kind: 'text', text: seqs[key], to: len, lang: code, order: order });
-        }
+        var value = seqs[key];
+        if (value === undefined) continue;
+        var texts = Object.prototype.toString.call(value) === '[object Array]'
+          ? value : [value];
+        texts.forEach(function (text) {
+          push({ kind: 'text', text: text, to: len, lang: code, order: order });
+        });
       }
     },
 
