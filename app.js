@@ -336,8 +336,14 @@
       }
       if (parts.length) return parts.join('/');
     }
-    if (p.labels && p.labels[cell] !== undefined) return p.labels[cell];
-    if (p.cells && p.cells[cell] !== undefined && p.cells[cell] !== null) return p.cells[cell];
+    if (p.labels && p.labels[cell] !== undefined) {
+      var label = p.labels[cell];
+      return Object.prototype.toString.call(label) === '[object Array]' ? label.join('/') : label;
+    }
+    if (p.cells && p.cells[cell] !== undefined && p.cells[cell] !== null) {
+      var value = p.cells[cell];
+      return Object.prototype.toString.call(value) === '[object Array]' ? value.join('/') : value;
+    }
     if (p.marks && p.marks[cell] !== undefined) return p.marks[cell];
     return '';
   }
