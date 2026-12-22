@@ -89,6 +89,20 @@
     '⠥': 'u', '⠧': 'v', '⠭': 'x', '⠽': 'y', '⠵': 'z'
   };
 
+  // Greek (International)（el-αβ）：全局码表，供汉语盲文 ⠨ 及后续语种复用
+  var GREEK = {
+    code: 'el-αβ',
+    name: '国际希腊字母',
+    note: 'Greek (International) → 希腊字母',
+    cells: {
+      '⠁': 'α', '⠃': 'β', '⠛': 'γ', '⠙': 'δ', '⠑': 'ε',
+      '⠵': 'ζ', '⠱': 'η', '⠹': 'θ', '⠊': 'ι', '⠅': 'κ',
+      '⠇': 'λ', '⠍': 'μ', '⠝': 'ν', '⠭': 'ξ', '⠕': 'ο',
+      '⠏': 'π', '⠗': 'ρ', '⠎': 'σ', '⠞': 'τ', '⠥': 'υ',
+      '⠋': 'φ', '⠯': 'χ', '⠽': 'ψ', '⠺': 'ω'
+    }
+  };
+
   function extend(base) {
     var out = {};
     for (var k in base) { out[k] = base[k]; }
@@ -506,6 +520,7 @@
   global.BRAILLE_DATA = {
     order: ['eo', 'zh', 'en', 'fr', 'es', 'ru', 'ja', 'yue'],
     digits: DIGITS,
+    greek: GREEK,
     numberSign: '⠼',
     space: '⠀',
     profiles: profiles,

@@ -18,6 +18,10 @@
     this.buffer = '';
     this.committed = [];
     this.numberMode = false;
+    this.greekMode = false;
+    this.greekLang = '';
+    this.capitalMode = false;
+    this.capitalLang = '';
     this.selection = 0;
     this.cache = null;
     this.cursor = -1; // -1 表示置于盲文输出末尾
@@ -59,19 +63,70 @@
 
     /* ---------- 输入 ---------- */
     pressCell: function (cell) {
-      if (this.numberMode) {
-        if (DATA.digits[cell]) {
-          this.commitText(DATA.digits[cell], cell);
+      var mode = this.activeMode();
+      if (mode) {
+        var mapped = '';
+        if (mode === 'number') mapped = DATA.digits[cell] || '';
+        else if (mode === 'greek') mapped = this.greekCell(cell);
+        else mapped = this.capitalCell(cell);
+        if (mapped) {
+          // 模式内输入先进入候选区待上屏，确认后才提交并触发朗读
+          this.buffer += cell;
+          this.reset();
           return;
         }
-        this.numberMode = false;
+        this.flushModeBuffer();
+        this.exitModes();
         if (cell === DATA.space) {
-          this.commitText(' ', cell);
+          this.committed.push({ text: ' ', cells: cell });
+          this.reset();
           return;
         }
       }
       this.buffer += cell;
       this.reset();
+    },
+
+    activeMode: function () {
+      if (this.numberMode) return 'number';
+      if (this.greekMode) return 'greek';
+      if (this.capitalMode) return 'capital';
+      return '';
+    },
+
+    exitModes: function () {
+      this.numberMode = false;
+      this.greekMode = false;
+      this.greekLang = '';
+      this.capitalMode = false;
+      this.capitalLang = '';
+    },
+
+    decodeModeBuffer: function () {
+      var out = '';
+      for (var i = 0; i < this.buffer.length; i++) {
+        var ch = this.buffer.charAt(i);
+        if (this.numberMode) {
+          if (!DATA.digits[ch]) return '';
+          out += DATA.digits[ch];
+        } else if (this.greekMode) {
+          var gk = this.greekCell(ch);
+          if (!gk) return '';
+          out += gk;
+        } else if (this.capitalMode) {
+          var up = this.capitalCell(ch);
+          if (!up) return '';
+          out += up;
+        }
+      }
+      return out;
+    },
+
+    flushModeBuffer: function () {
+      if (!this.buffer) return;
+      var text = this.decodeModeBuffer();
+      if (text) this.committed.push({ text: text, cells: this.buffer });
+      this.buffer = '';
     },
 
     backspace: function () {
@@ -89,7 +144,7 @@
     clear: function () {
       this.buffer = '';
       this.committed = [];
-      this.numberMode = false;
+      this.exitModes();
       this.reset();
     },
 
@@ -127,10 +182,28 @@
 
       if (cand.kind === 'number') {
         this.numberMode = true;
+        this.greekMode = false;
+        this.greekLang = '';
+        this.capitalMode = false;
+        this.capitalLang = '';
         this.consume(cand.to);
         return cand;
       }
       if (cand.kind === 'mark') {
+        var label = cand.label || '';
+        if (label.indexOf('希腊') >= 0) {
+          this.greekMode = true;
+          this.greekLang = this.pickCapitalLang(cand);
+          this.numberMode = false;
+          this.capitalMode = false;
+          this.capitalLang = '';
+        } else if (label.indexOf('大写') >= 0) {
+          this.capitalMode = true;
+          this.capitalLang = this.pickCapitalLang(cand);
+          this.numberMode = false;
+          this.greekMode = false;
+          this.greekLang = '';
+        }
         this.consume(cand.to);
         return cand;
       }
@@ -161,6 +234,46 @@
       this.cursor = -1;
     },
 
+    /* ---------- 模式映射：数字号 / 希腊字母标记 / 大写号 ---------- */
+    greekCell: function (cell) {
+      var p = DATA.greek;
+      var value = p && p.cells && p.cells[cell];
+      if (Object.prototype.toString.call(value) === '[object Array]') value = value[0];
+      return typeof value === 'string' && value ? value : '';
+    },
+
+    pickCapitalLang: function (cand) {
+      var langs = cand && cand.langs ? cand.langs : [];
+      if (langs.indexOf(this.preferred) >= 0) return this.preferred;
+      return langs[0] || this.preferred;
+    },
+
+    capitalCell: function (cell) {
+      var code = this.capitalLang || this.preferred;
+      var map;
+      if (code === 'zh' || code === 'yue') {
+        // 汉语大写号为英语式大写拉丁字母（含 w：⠺）
+        map = DATA.profiles.en && DATA.profiles.en.cells;
+      } else {
+        var p = DATA.profiles[code];
+        map = p && p.cells;
+      }
+      if (!map) return '';
+      var value = map[cell];
+      if (Object.prototype.toString.call(value) === '[object Array]') value = value[0];
+      if (typeof value !== 'string' || value.length !== 1) return '';
+      var upper = value.toUpperCase();
+      if (upper === value.toLowerCase()) return ''; // 非字母（标点等）不进入大写模式
+      return upper;
+    },
+
+    modeCellText: function (cell) {
+      if (this.numberMode && DATA.digits[cell]) return DATA.digits[cell];
+      if (this.greekMode) return this.greekCell(cell);
+      if (this.capitalMode) return this.capitalCell(cell);
+      return '';
+    },
+
     candidates: function () {
       if (!this.cache) this.cache = this.build();
       return this.cache;
@@ -169,6 +282,25 @@
     build: function () {
       var buffer = this.buffer;
       if (!buffer) return [];
+
+      // 数字号 / 希腊字母 / 大写模式：整段待上屏文本作为一个候选
+      if (this.numberMode || this.greekMode || this.capitalMode) {
+        var modeText = this.decodeModeBuffer();
+        if (!modeText) return [];
+        var modeLang = this.numberMode
+          ? this.preferred
+          : (this.greekMode
+            ? (this.greekLang || this.preferred)
+            : (this.capitalLang || this.preferred));
+        return [{
+          kind: 'text',
+          text: modeText,
+          to: buffer.length,
+          lang: modeLang,
+          langs: [modeLang],
+          order: 0
+        }];
+      }
 
       var result = [];
       var self = this;
@@ -430,6 +562,9 @@
         committedBraille: committedBraille,
         buffer: this.buffer,
         numberMode: this.numberMode,
+        greekMode: this.greekMode,
+        capitalMode: this.capitalMode,
+        capitalLang: this.capitalLang,
         candidates: list,
         selection: this.selection,
         cursor: this.cursor,
