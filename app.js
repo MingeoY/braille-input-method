@@ -12,7 +12,8 @@
   var ARROWS = { left: '←', up: '↑', right: '→', down: '↓' };
   var VOICE_LANGS = {
     zh: 'zh-CN', yue: 'zh-HK', ja: 'ja-JP', en: 'en-US',
-    eo: 'eo', es: 'es-ES', fr: 'fr-FR', ru: 'ru-RU'
+    eo: 'eo', es: 'es-ES', fr: 'fr-FR', ru: 'ru-RU',
+    el: 'el-GR', 'el-αβ': 'el-GR'
   };
 
   // 基线 5×3：第二行是模式/4/7/6/回车，第三行是 5/0/空方/8/9
@@ -388,6 +389,10 @@
 
   function displayCell(cell) {
     if (displayMode === 'braille') return cell;
+    if (engine.modeCellText) {
+      var modeText = engine.modeCellText(cell);
+      if (modeText) return modeText;
+    }
     return profileLabel(cell) || cell;
   }
 
@@ -403,6 +408,10 @@
       main.classList.toggle('is-long', centerText.length > 2);
       if (engine.numberMode && DATA.digits[center]) {
         label.textContent = DATA.digits[center];
+      } else if (engine.greekMode && engine.greekCell(center)) {
+        label.textContent = engine.greekCell(center);
+      } else if (engine.capitalMode && engine.capitalCell(center)) {
+        label.textContent = engine.capitalCell(center);
       } else {
         label.textContent = key.label;
       }
@@ -590,7 +599,9 @@
       '优先：' + p.name + '（' + preferred + '）'
     ];
     var extras = [];
-    if (view.numberMode) extras.push('数字号已开启：按数字格输入数字，空格结束');
+    if (view.numberMode) extras.push('数字号已开启：按数字格输入数字，确认上屏，空格结束');
+    if (view.greekMode) extras.push('希腊字母已开启：按 Greek (International) 字母格输入希腊字母，确认上屏，空格结束');
+    if (view.capitalMode) extras.push('大写已开启：按字母格输入大写字母，确认上屏，空格结束');
     if (view.candidates.length) {
       extras.push('候选 ' + (view.selection + 1) + ' / ' + view.candidates.length);
       if (view.previewLabel) extras.push('回车上屏「' + view.previewLabel + '」');
@@ -762,7 +773,8 @@
   function warnVoice(code, voice) {
     if (!voice || voiceWarned[code]) return;
     voiceWarned[code] = true;
-    var name = DATA.profiles[code] ? DATA.profiles[code].name : code;
+    var name = DATA.profiles[code] ? DATA.profiles[code].name
+      : (code === DATA.greek.code ? DATA.greek.name : code);
     notice = '未安装' + name + '语音，暂用「' + voice.name + '」朗读';
   }
 
