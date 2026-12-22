@@ -398,7 +398,22 @@
     '‘': { zh: '左单引号', yue: '左單引號', en: 'left single quotation mark', ja: '左一重引用符', fr: 'guillemet simple ouvrant', es: 'comilla simple de apertura', eo: 'malferma ununura citilo', ru: 'открывающая одинарная кавычка' },
     '’': { zh: '右单引号', yue: '右單引號', en: 'right single quotation mark', ja: '右一重引用符', fr: 'guillemet simple fermant', es: 'comilla simple de cierre', eo: 'ferma ununura citilo', ru: 'закрывающая одинарная кавычка' },
     '〜': { zh: '波浪号', yue: '波浪號', en: 'wave dash', ja: '波ダッシュ', fr: 'tilde', es: 'virgulilla', eo: 'tildo', ru: 'тильда' },
-    '―': { zh: '破折号', yue: '破折號', en: 'bar line', ja: 'ダッシュ線', fr: 'tiret cadratin', es: 'raya', eo: 'streko', ru: 'тире' }
+    '―': { zh: '破折号', yue: '破折號', en: 'bar line', ja: 'ダッシュ線', fr: 'tiret cadratin', es: 'raya', eo: 'streko', ru: 'тире' },
+    '،': { zh: '逗号', yue: '逗號', en: 'comma' },
+    '؛': { zh: '分号', yue: '分號', en: 'semicolon' },
+    '؟': { zh: '问号', yue: '問號', en: 'question mark' },
+    '۔': { zh: '句号', yue: '句號', en: 'period' },
+    '፣': { en: 'comma' },
+    '፤': { en: 'semicolon' },
+    '፦': { en: 'colon' },
+    '።': { en: 'period' },
+    '།': { en: 'period' },
+    '।': { zh: '句号', yue: '句號', en: 'period' },
+    '「': { en: 'left quotation mark', ja: '左引用符' },
+    '」': { en: 'right quotation mark', ja: '右引用符' },
+    '&': { en: 'ampersand' },
+    '§': { en: 'section sign' },
+    '=': { en: 'equals sign' }
   };
 
   // 注音符号（去声调）→ 代表汉字；键与引擎可产出的注音组合一一对应，单独声母/韵母亦有代表字
@@ -517,8 +532,27 @@
     'jim:阉 jin:烟 jing:英 jip:叶 jit:热 jiu:妖 joeng:样'
   ].join(' '));
 
+  // 合并从核对码表提取的其余语种方案（core/data-extra.js）
+  if (global.BRAILLE_EXTRA_LANGUAGES) {
+    global.BRAILLE_EXTRA_LANGUAGES.forEach(function (p) {
+      if (p && p.code && !profiles[p.code]) profiles[p.code] = p;
+    });
+  }
+
+  // 固定优先顺序：eo/zh/en/fr/es/ru/ar，其余按语种代号排序
+  var primaryOrder = ['eo', 'zh', 'en', 'fr', 'es', 'ru', 'ar'];
+  var order = [];
+  primaryOrder.forEach(function (code) {
+    if (profiles[code]) order.push(code);
+  });
+  Object.keys(profiles).filter(function (code) {
+    return primaryOrder.indexOf(code) < 0;
+  }).sort().forEach(function (code) {
+    order.push(code);
+  });
+
   global.BRAILLE_DATA = {
-    order: ['eo', 'zh', 'en', 'fr', 'es', 'ru', 'ja', 'yue'],
+    order: order,
     digits: DIGITS,
     greek: GREEK,
     numberSign: '⠼',
