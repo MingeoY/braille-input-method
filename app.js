@@ -12,8 +12,8 @@
   var ARROWS = { left: '←', up: '↑', right: '→', down: '↓' };
   var VOICE_LANGS = {
     zh: 'zh-CN', yue: 'zh-HK', ja: 'ja-JP', en: 'en-US',
-    eo: 'eo', es: 'es-ES', fr: 'fr-FR', ru: 'ru-RU',
-    el: 'el-GR', 'el-αβ': 'el-GR'
+    es: 'es-ES', fr: 'fr-FR', ru: 'ru-RU',
+    el: 'el-GR', no: 'nb-NO', tl: 'fil-PH'
   };
 
   // 基线 5×3：第二行是模式/4/7/6/回车，第三行是 5/0/空方/8/9
@@ -143,23 +143,33 @@
       var p = DATA.profiles[code];
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'chip';
+      btn.className = 'chip' + (p.unsupported ? ' is-unsupported' : '');
       btn.dataset.code = code;
       btn.innerHTML = '<span class="chip-name">' + p.name + '</span>' +
         '<span class="chip-code">' + code + '</span>';
       btn.title = p.note;
-      btn.addEventListener('click', function () {
-        var removing = engine.enabled.indexOf(code) >= 0;
-        if (!engine.toggleLanguage(code)) {
-          notice = removing ? '至少保留 1 个启用语种' : '最多启用 5 个语种，请先取消一个已启用语种';
+      if (p.unsupported) {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.addEventListener('click', function () {
+          notice = '暂未支持该文字';
           render();
           btn.classList.add('shake');
           setTimeout(function () { btn.classList.remove('shake'); }, 260);
-          return;
-        }
-        if (engine.enabled.indexOf(preferred) < 0) setPreferred(engine.enabled[0]);
-        render();
-      });
+        });
+      } else {
+        btn.addEventListener('click', function () {
+          var removing = engine.enabled.indexOf(code) >= 0;
+          if (!engine.toggleLanguage(code)) {
+            notice = removing ? '至少保留 1 个启用语种' : '最多启用 5 个语种，请先取消一个已启用语种';
+            render();
+            btn.classList.add('shake');
+            setTimeout(function () { btn.classList.remove('shake'); }, 260);
+            return;
+          }
+          if (engine.enabled.indexOf(preferred) < 0) setPreferred(engine.enabled[0]);
+          render();
+        });
+      }
       el.langs.appendChild(btn);
     });
   }
@@ -718,13 +728,15 @@
     return out.replace(/\s+/g, ' ').trim();
   }
 
-  // 语音语言代码 → 语种代号（zh-HK/zh-MO 视为粤语）
+  // 语音语言代码 → 语种代号（zh-HK/zh-MO 视为粤语；新增语种直接使用语言基码）
   function codeOfVoice(voice) {
     if (!voice || !voice.lang) return '';
     var lang = voice.lang.toLowerCase();
     var base = lang.split('-')[0];
     if (base === 'zh') return /-(hk|mo)$/.test(lang) ? 'yue' : 'zh';
-    return VOICE_LANGS[base] ? base : '';
+    if (base === 'fil') return 'tl';
+    if (base === 'nb' || base === 'nn') return 'no';
+    return base;
   }
 
   // 单个语种对应的已安装语音：先精确匹配语言代码，再按同语系前缀匹配（跳过用户停用的音色）

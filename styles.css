@@ -197,6 +197,12 @@ body {
   font-weight: 600;
 }
 
+.chip.is-unsupported {
+  opacity: 0.55;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
 /* 优先显示语种：仅用粗线框提示，不额外标注文字 */
 .chip.is-preferred {
   border-width: 2px;
