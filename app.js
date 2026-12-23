@@ -35,9 +35,11 @@
     { id: 'key9', label: '9号键', cells: { tap: '⠊', left: '⠎', up: '⠮', right: '⠪', down: '⠔' } }
   ];
 
+  var REGIONS = window.BRAILLE_REGIONS || [];
   var el = {};
   var displayMode = 'plaintext';
   var preferred = engine.enabled[0];
+  var regionValue = 'custom';
   var speechEnabled = false;
   var showDiagram = true;
   var notice = '';
@@ -136,6 +138,66 @@
       '<span class="key-label">' + (label || '') + '</span>';
   }
 
+  /* ---------------- 地区偏好 ---------------- */
+  function normalizeRegionCode(code) {
+    return code === 'el-gr/cy' ? 'el' : code;
+  }
+
+  function resolveRegionCodes(preset) {
+    var result = [];
+    preset.langs.forEach(function (raw) {
+      var code = normalizeRegionCode(raw);
+      var p = DATA.profiles[code];
+      if (!p || p.unsupported) return;
+      if (result.indexOf(code) < 0) result.push(code);
+    });
+    return result.slice(0, 5);
+  }
+
+  function buildRegionOptions() {
+    if (!el.regionSelect) return;
+    el.regionSelect.innerHTML = '';
+    function addOption(value, text) {
+      var opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = text;
+      el.regionSelect.appendChild(opt);
+    }
+    addOption('custom', '自定义');
+    REGIONS.forEach(function (preset, index) {
+      addOption('region:' + index, preset.name);
+    });
+    syncRegionSelect();
+  }
+
+  function syncRegionSelect() {
+    if (el.regionSelect && el.regionSelect.value !== regionValue) {
+      el.regionSelect.value = regionValue;
+    }
+  }
+
+  function applyRegionValue(value) {
+    regionValue = value;
+    if (value.indexOf('region:') === 0) {
+      var preset = REGIONS[parseInt(value.slice(7), 10)];
+      if (!preset) return;
+      var codes = resolveRegionCodes(preset);
+      if (!codes.length) {
+        regionValue = 'custom';
+        notice = '该地区暂无已支持语种';
+        syncRegionSelect();
+        render();
+        return;
+      }
+      engine.setEnabled(codes);
+      var pref = normalizeRegionCode(preset.preferred);
+      if (codes.indexOf(pref) < 0) pref = codes[0];
+      setPreferred(pref);
+    }
+    syncRegionSelect();
+    render();
+  }
+
   /* ---------------- 语种 ---------------- */
   function buildLanguageChips() {
     el.langs.innerHTML = '';
@@ -167,6 +229,8 @@
             return;
           }
           if (engine.enabled.indexOf(preferred) < 0) setPreferred(engine.enabled[0]);
+          regionValue = 'custom';
+          syncRegionSelect();
           render();
         });
       }
@@ -277,7 +341,11 @@
             notice = displayMode === 'plaintext' ? '已切换为明文键面' : '已切换为盲文键面';
           } else {
             var code = modeTargets()[dir];
-            if (code) setPreferred(code);
+            if (code) {
+              setPreferred(code);
+              regionValue = 'custom';
+              syncRegionSelect();
+            }
           }
           render();
         }, true);
@@ -925,6 +993,7 @@
     el.voiceList = $('voiceList');
     el.voiceCount = $('voiceCount');
     el.themeSwitch = $('themeSwitch');
+    el.regionSelect = $('regionSelect');
 
     loadDisabledVoices();
     try {
@@ -935,6 +1004,12 @@
       btn.addEventListener('click', function () { setTheme(btn.dataset.theme); });
     });
     applyTheme();
+    buildRegionOptions();
+    if (el.regionSelect) {
+      el.regionSelect.addEventListener('change', function () {
+        applyRegionValue(el.regionSelect.value);
+      });
+    }
 
     $('btnBackspace').addEventListener('click', function () {
       engine.backspace();
