@@ -139,14 +139,9 @@
   }
 
   /* ---------------- 地区偏好 ---------------- */
-  function normalizeRegionCode(code) {
-    return code === 'el-gr/cy' ? 'el' : code;
-  }
-
   function resolveRegionCodes(preset) {
     var result = [];
-    preset.langs.forEach(function (raw) {
-      var code = normalizeRegionCode(raw);
+    preset.langs.forEach(function (code) {
       var p = DATA.profiles[code];
       if (!p || p.unsupported) return;
       if (result.indexOf(code) < 0) result.push(code);
@@ -190,7 +185,7 @@
         return;
       }
       engine.setEnabled(codes);
-      var pref = normalizeRegionCode(preset.preferred);
+      var pref = preset.preferred;
       if (codes.indexOf(pref) < 0) pref = codes[0];
       setPreferred(pref);
     }
@@ -213,7 +208,7 @@
       if (p.unsupported) {
         btn.setAttribute('aria-disabled', 'true');
         btn.addEventListener('click', function () {
-          notice = '暂未支持该文字';
+          notice = p.note || '暂未支持该文字';
           render();
           btn.classList.add('shake');
           setTimeout(function () { btn.classList.remove('shake'); }, 260);
