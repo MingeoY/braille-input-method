@@ -89,9 +89,9 @@
     '⠥': 'u', '⠧': 'v', '⠭': 'x', '⠽': 'y', '⠵': 'z'
   };
 
-  // Greek (International)（el-αβ）：全局码表，供汉语盲文 ⠨ 及后续语种复用
+  // Greek (International)（el-international）：全局码表，供汉语盲文 ⠨ 及后续语种复用
   var GREEK = {
-    code: 'el-αβ',
+    code: 'el-international',
     name: '国际希腊字母',
     note: 'Greek (International) → 希腊字母',
     cells: {

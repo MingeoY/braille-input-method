@@ -2746,6 +2746,13 @@
       }
     },
     {
+      "code": "lb",
+      "name": "Luxembourgish",
+      "note": "不支持八点盲文，暂未支持该语种",
+      "unsupported": true,
+      "cells": {}
+    },
+    {
       "code": "lg",
       "name": "Luganda",
       "note": "Luganda 盲文",
