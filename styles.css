@@ -692,6 +692,73 @@ body {
   color: var(--ink);
 }
 
+/* 优先音色来源：本地录制 / 内置（暂不可用）/ 系统语音 */
+.voice-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px 2px;
+  font-size: 12px;
+}
+
+.voice-source-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.source-btn {
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.source-btn:hover { border-color: var(--border-hover); color: var(--ink); }
+
+.source-btn.is-on {
+  background: var(--accent-soft);
+  border-color: var(--border-on);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.source-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.source-btn:disabled:hover {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.voice-local {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 14px 6px;
+  color: var(--text-soft);
+  font-size: 11px;
+}
+
+.voice-local a {
+  flex: none;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.voice-local a:hover { text-decoration: underline; }
+
 /* ---------- 桌面 ---------- */
 @media (min-width: 960px) {
   .workspace {

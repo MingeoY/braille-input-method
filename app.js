@@ -47,6 +47,9 @@
   var modeNode = null;
   var drag = null;
 
+  // 优先语种持久化：音色录制页默认语种与本页保持一致
+  var PREFERRED_KEY = 'braille-preferred';
+
   // 主题：light / dark / system（跟随系统）
   var THEME_KEY = 'braille-theme';
   var theme = 'system';
@@ -68,6 +71,14 @@
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
     applyTheme();
   }
+
+  // 音色来源偏好：local 优先播放本地录制 / system 只用系统语音 / builtin 由管理员后续维护
+  var VOICE_SOURCE_KEY = 'braille-voice-source';
+  var voiceSource = 'local';
+  var currentAudio = null;
+  var currentAudioUrl = '';
+  var speechSeq = 0;
+  var localStats = { total: 0, byLang: {} };
 
   // 语音：getVoices() 异步加载，缓存并保留 utterance 引用防止 GC 中断朗读
   var availableVoices = [];
@@ -123,6 +134,94 @@
   if (window.speechSynthesis) {
     loadVoices();
     window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  }
+
+  /* ---------------- 音色来源：本地录制 / 内置 / 系统 ---------------- */
+  function localCount(code) {
+    return (localStats.byLang && localStats.byLang[code]) || 0;
+  }
+
+  function setVoiceSource(source) {
+    voiceSource = source;
+    try { localStorage.setItem(VOICE_SOURCE_KEY, source); } catch (e) {}
+    lastSpeech = null;
+    render();
+  }
+
+  function stopAudio() {
+    if (currentAudio) {
+      try { currentAudio.pause(); } catch (e) {}
+      currentAudio = null;
+    }
+    if (currentAudioUrl) {
+      URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl = '';
+    }
+  }
+
+  function refreshLocalStats() {
+    if (!window.BrailleVoiceStore) return;
+    window.BrailleVoiceStore.summary().then(function (stats) {
+      localStats = stats || { total: 0, byLang: {} };
+      if (el.status) render();
+    }, function () {});
+  }
+
+  // 本地优先：候选语种顺序查找录音，命中即播放；未命中由调用方回退系统语音
+  function playLocalClip(text, langs, seq) {
+    if (!window.BrailleVoiceStore || !window.BrailleVoiceStore.getForLangs) {
+      return Promise.resolve(false);
+    }
+    var order = langs.slice();
+    var pi = order.indexOf(preferred);
+    if (pi > 0) {
+      order.splice(pi, 1);
+      order.unshift(preferred);
+    }
+    return window.BrailleVoiceStore.getForLangs(order, text).then(function (hit) {
+      if (!hit || seq !== speechSeq) return false;
+      stopAudio();
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      var url = URL.createObjectURL(hit.blob);
+      var audio = new Audio(url);
+      currentAudio = audio;
+      currentAudioUrl = url;
+      audio.onended = audio.onerror = function () {
+        if (currentAudio === audio) stopAudio();
+      };
+      var started = audio.play();
+      if (started && started.catch) {
+        started.catch(function () {
+          if (currentAudio === audio) stopAudio();
+        });
+      }
+      lastSpeech = {
+        raw: text,
+        spoken: text,
+        voiceName: '本地录音',
+        voiceLang: hit.lang,
+        matched: true
+      };
+      render();
+      return true;
+    }, function () {
+      return false;
+    });
+  }
+
+  function speakCandidate(text, langs) {
+    if (!speechEnabled || !text || text === ' ' || !langs || !langs.length) return;
+    var seq = ++speechSeq;
+    if (voiceSource !== 'local') {
+      doSpeak(text, langs, 0);
+      return;
+    }
+    playLocalClip(text, langs, seq).then(function (played) {
+      if (played || seq !== speechSeq) return;
+      if (!speechEnabled) return;
+      stopAudio();
+      doSpeak(text, langs, 0);
+    });
   }
 
   function $(id) { return document.getElementById(id); }
@@ -255,6 +354,7 @@
   function setPreferred(code) {
     preferred = code;
     engine.setPreferred(code);
+    try { localStorage.setItem(PREFERRED_KEY, code); } catch (e) {}
   }
 
   /* ---------------- 手势与键盘 ---------------- */
@@ -628,19 +728,24 @@
   function speechStatusLines() {
     var supported = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
     var usable = enabledVoices();
+    var source = voiceSource === 'local' ? '本地优先' : '系统优先';
+    var local = '本地 ' + localCount(preferred) + ' 条';
     if (!supported) {
-      return { speech: '朗读：不可用（当前浏览器不支持语音合成）', voice: '音色：—' };
+      return {
+        speech: '朗读：不可用（当前浏览器不支持语音合成）',
+        voice: '音色：' + source + ' · ' + local
+      };
     }
     if (!speechEnabled) {
       var voiceState;
-      if (!availableVoices.length) voiceState = '未检测到可用语音';
-      else if (!usable.length) voiceState = '全部 ' + availableVoices.length + ' 个已停用';
+      if (!availableVoices.length) voiceState = '未检测到系统语音';
+      else if (!usable.length) voiceState = '系统语音全部 ' + availableVoices.length + ' 个已停用';
       else if (usable.length < availableVoices.length) {
-        voiceState = '可用 ' + usable.length + ' / ' + availableVoices.length + ' 个';
-      } else voiceState = '可用 ' + usable.length + ' 个';
+        voiceState = '系统语音可用 ' + usable.length + ' / ' + availableVoices.length + ' 个';
+      } else voiceState = '系统语音可用 ' + usable.length + ' 个';
       return {
         speech: '朗读：已关闭（点击工具栏「朗读」开启）',
-        voice: '音色：' + voiceState
+        voice: '音色：' + source + ' · ' + local + ' · ' + voiceState
       };
     }
     if (lastSpeech) {
@@ -655,12 +760,15 @@
       };
     }
     var voiceLine;
-    if (!availableVoices.length) voiceLine = '音色：系统未检测到可用语音';
-    else if (!usable.length) voiceLine = '音色：所有音色均已停用，请在「朗读语音」中启用至少一个';
+    if (!availableVoices.length) voiceLine = '系统未检测到语音';
+    else if (!usable.length) voiceLine = '系统语音全部停用，请在「朗读语音」中启用至少一个';
     else if (usable.length < availableVoices.length) {
-      voiceLine = '音色：可用 ' + usable.length + ' / ' + availableVoices.length + ' 个';
-    } else voiceLine = '音色：可用 ' + usable.length + ' 个';
-    return { speech: '朗读：已开启（选词上屏时朗读所选明文）', voice: voiceLine };
+      voiceLine = '系统语音可用 ' + usable.length + ' / ' + availableVoices.length + ' 个';
+    } else voiceLine = '系统语音可用 ' + usable.length + ' 个';
+    return {
+      speech: '朗读：已开启（选词上屏时朗读所选明文）',
+      voice: '音色：' + source + ' · ' + local + ' · ' + voiceLine
+    };
   }
 
   function renderStatus(view) {
@@ -716,6 +824,8 @@
       return;
     }
     el.voicePanel.hidden = false;
+    syncVoiceSource();
+    updateLocalLine();
     var usable = enabledVoices();
     el.voiceCount.textContent = usable.length === availableVoices.length
       ? availableVoices.length + ' 个'
@@ -755,17 +865,52 @@
     });
   }
 
+  function syncVoiceSource() {
+    if (!el.voiceSourceBtns) return;
+    Array.prototype.forEach.call(el.voiceSourceBtns, function (btn) {
+      var on = btn.dataset.source === voiceSource;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updateLocalLine() {
+    if (!el.voiceLocal) return;
+    el.voiceLocal.innerHTML =
+      '<span>本地录音：当前语种 ' + localCount(preferred) +
+      ' 条 · 全部 ' + (localStats.total || 0) + ' 条</span>' +
+      '<a href="record.html" target="_self">去录制</a>';
+  }
+
   /* ---------------- 上屏与朗读 ---------------- */
+  var ZH_TONE_MARK = { 'ˉ': '1', 'ˊ': '2', 'ˇ': '3', 'ˋ': '4' };
+  // 不带调时按《国家通用盲文》的省写声调（阴平）优先，再依次检索去声、阳平、上声
+  var ZH_TONE_ORDER = ['1', '4', '2', '3'];
+
+  // 注音 → 代表汉字：带调按调取字，不带调按省写声调顺序检索，未收录回退单字表
+  function zhReading(text) {
+    var base = '';
+    var tone = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (/[\u3105-\u3129]/.test(ch)) base += ch;
+      else if (ZH_TONE_MARK[ch]) tone = ZH_TONE_MARK[ch];
+    }
+    if (!base) return text;
+    var table = DATA.say.zhTones || {};
+    var order = tone ? [tone] : ZH_TONE_ORDER;
+    for (var k = 0; k < order.length; k++) {
+      var hit = table[base + order[k]];
+      if (hit) return hit;
+    }
+    return DATA.say.zh[base] || base;
+  }
+
   // 把待朗读文本换成 TTS 能读对的读音：注音/粤拼→代表汉字，标点→读音词
   function speechText(text, code) {
     var out = text;
     if (/[\u3105-\u3129]/.test(out)) {
-      // 注音直接查代表汉字表（去掉声调符号），不经过拼音
-      var bopo = '';
-      for (var i = 0; i < out.length; i++) {
-        if (/[\u3105-\u3129]/.test(out.charAt(i))) bopo += out.charAt(i);
-      }
-      out = DATA.say.zh[bopo] || out;
+      out = zhReading(out);
     } else {
       var yue = /^([a-z]+)[1-9]$/i.exec(out);
       if (yue) {
@@ -913,13 +1058,9 @@
     }
   }
 
-  function speak(text, langs) {
-    doSpeak(text, langs, 0);
-  }
-
   function confirmSelection(index) {
     var cand = engine.confirm(index);
-    if (cand && cand.kind === 'text') speak(cand.text, cand.langs);
+    if (cand && cand.kind === 'text') speakCandidate(cand.text, cand.langs);
     render();
   }
 
@@ -989,6 +1130,8 @@
     el.voiceCount = $('voiceCount');
     el.themeSwitch = $('themeSwitch');
     el.regionSelect = $('regionSelect');
+    el.voiceSourceBtns = document.querySelectorAll('#voiceSource .source-btn');
+    el.voiceLocal = $('voiceLocal');
 
     loadDisabledVoices();
     try {
@@ -999,6 +1142,34 @@
       btn.addEventListener('click', function () { setTheme(btn.dataset.theme); });
     });
     applyTheme();
+
+    // 音色来源偏好（内置音色暂不可用，按钮置灰）
+    try {
+      var savedSource = localStorage.getItem(VOICE_SOURCE_KEY);
+      if (savedSource === 'local' || savedSource === 'system') voiceSource = savedSource;
+    } catch (e) {}
+    Array.prototype.forEach.call(el.voiceSourceBtns, function (btn) {
+      if (btn.disabled) return;
+      btn.addEventListener('click', function () { setVoiceSource(btn.dataset.source); });
+    });
+
+    // 恢复上次的优先显示语种：未启用则替换末位启用语种，保持键盘页与录制页一致
+    try {
+      var savedPreferred = localStorage.getItem(PREFERRED_KEY);
+      if (savedPreferred && DATA.profiles[savedPreferred] && !DATA.profiles[savedPreferred].unsupported) {
+        if (engine.enabled.indexOf(savedPreferred) < 0) {
+          engine.enabled[engine.enabled.length - 1] = savedPreferred;
+          engine.enabled.sort(function (a, b) {
+            return DATA.order.indexOf(a) - DATA.order.indexOf(b);
+          });
+          engine.reset();
+        }
+        setPreferred(savedPreferred);
+      }
+    } catch (e) {}
+    // 首次进入也要落盘，保证「音色录制」页默认语种与本页当前优先语种一致
+    try { localStorage.setItem(PREFERRED_KEY, preferred); } catch (e) {}
+
     buildRegionOptions();
     if (el.regionSelect) {
       el.regionSelect.addEventListener('change', function () {
@@ -1023,8 +1194,13 @@
       el.btnSpeech.addEventListener('click', function () {
         speechEnabled = !speechEnabled;
         lastSpeech = null;
-        if (!speechEnabled) window.speechSynthesis.cancel();
-        else loadVoices();
+        speechSeq += 1;
+        if (!speechEnabled) {
+          window.speechSynthesis.cancel();
+          stopAudio();
+        } else {
+          loadVoices();
+        }
         render();
       });
     } else {
@@ -1038,6 +1214,8 @@
     bindGlobalKeys();
     applyDiagram();
     render();
+    refreshLocalStats();
+    window.addEventListener('focus', refreshLocalStats);
   }
 
   if (document.readyState === 'loading') {

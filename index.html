@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Braille Input Method</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
 <script>
   // 提前应用已保存主题，避免首屏闪烁
   (function () {
@@ -22,6 +23,11 @@
     <p class="sub">六点盲文 · 13键点击或滑动输入 · 多语种混合候选</p>
   </div>
   <div class="topbar-side">
+    <nav class="sitenav" aria-label="站点导航">
+      <a href="index.html" class="is-active" target="_self">键盘输入</a>
+      <a href="record.html" target="_self">音色录制</a>
+      <a href="about.html" target="_self">关于项目</a>
+    </nav>
     <div class="topbar-controls">
       <label class="region-picker" for="regionSelect">
         <span>地区</span>
@@ -63,6 +69,13 @@
       <span>朗读语音</span>
       <span class="muted" id="voiceCount"></span>
     </div>
+    <div class="voice-source" id="voiceSource" role="group" aria-label="优先音色来源">
+      <span class="voice-source-tag">优先音色</span>
+      <button type="button" class="source-btn" data-source="local">本地</button>
+      <button type="button" class="source-btn" data-source="builtin" disabled title="内置音色由管理员后续维护，暂不可用">内置</button>
+      <button type="button" class="source-btn" data-source="system">系统</button>
+    </div>
+    <div class="voice-local" id="voiceLocal"></div>
     <div class="voice-list" id="voiceList"></div>
   </section>
 
@@ -94,6 +107,7 @@
 <script src="core/data.js"></script>
 <script src="core/engine.js"></script>
 <script src="core/regions.js"></script>
+<script src="core/voice-store.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

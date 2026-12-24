@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于项目 · 盲文中介多语种输入</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="about.css">
+<script src="core/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>盲文中介多语种混合输入</h1>
+    <p class="sub">关于项目</p>
+  </div>
+  <div class="topbar-side">
+    <nav class="sitenav" aria-label="站点导航">
+      <a href="index.html" target="_self">键盘输入</a>
+      <a href="record.html" target="_self">音色录制</a>
+      <a href="about.html" class="is-active" target="_self">关于项目</a>
+    </nav>
+    <div class="topbar-controls">
+      <div class="theme-switch" id="themeSwitch" role="group" aria-label="主题">
+        <button type="button" class="theme-btn" data-theme="light">浅色</button>
+        <button type="button" class="theme-btn" data-theme="dark">深色</button>
+        <button type="button" class="theme-btn" data-theme="system">跟随系统</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="about-main">
+  <div class="hero-b">
+    <p class="hero-eyebrow">BRAILLE AS INPUT CODING</p>
+    <h1>盲文中介多语种混合输入</h1>
+    <p class="hero-lead">一套 5×3 键盘，同一串盲符并行解码成多个语种；选词上屏、即时朗读，还能为任一语种录制本地音色。</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://github.com/MingeoY/braille-input-method" target="_blank" rel="noopener">GitHub 源码</a>
+      <a class="btn-ghost" href="index.html" target="_self">进入键盘输入</a>
+      <a class="btn-ghost" href="record.html" target="_self">录制音色</a>
+    </div>
+  </div>
+
+  <div class="stats-b">
+    <div class="stat-b"><b>116</b><span>已实现语种方案（另有 17 种占位）</span></div>
+    <div class="stat-b"><b>139</b><span>覆盖国家 / 地区（42 个地区分组）</span></div>
+    <div class="stat-b"><b>64</b><span>六点盲文格，U+2800–U+283F 全覆盖</span></div>
+    <div class="stat-b"><b>5</b><span>同屏混合解码的语种上限</span></div>
+    <div class="stat-b"><b>0</b><span>第三方依赖与构建步骤</span></div>
+  </div>
+
+  <section class="equations" aria-label="核心等式">
+    <h2 class="section-title">两个决定键位与码表的等式</h2>
+    <div class="equation-grid">
+      <article class="equation-card">
+        <p class="eq-label">编码容量</p>
+        <p class="eq-formula">2<sup>6</sup> + 1 = 65 = 5 × 13</p>
+        <p class="eq-desc">六个点位共 2<sup>6</sup> = 64 种盲符，加上空方重复占位共 65 个位置；每个数据键承载「中央 + 上下左右」5 个位置，13 个数据键刚好摊平全部码位。</p>
+        <div class="eq-visual eq-visual-65" aria-hidden="true"></div>
+        <p class="eq-caption">每列一个数据键（1–9、0、附加1、附加2、空方），每行一个方位（中央 / 左 / 上 / 右 / 下）；空方键的中央与下滑位同为空方，故共 65 个位置。</p>
+      </article>
+      <article class="equation-card">
+        <p class="eq-label">键位布局</p>
+        <p class="eq-formula">13 + 2 = 15 = 3 × 5</p>
+        <p class="eq-desc">13 个数据键，加上模式键与回车键这 2 个功能键，正好铺满 3 行 × 5 列的键盘，没有空位。</p>
+        <div class="eq-visual eq-visual-15" aria-hidden="true"></div>
+        <p class="eq-caption">12 个数据键 + 空方键 = 13，加模式键与回车键 = 15 = 5 × 3</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="cards-b">
+    <article class="card-b">
+      <h2>键盘输入</h2>
+      <p>数据键点击取中央盲符、四向滑动取方向盲符；模式键切明 / 盲键面与优先语种，回车键插入换行并移动光标。候选栏并行呈现所有启用语种的解读，未显式选择时默认上屏优先语种。</p>
+      <a href="index.html" target="_self">打开键盘 →</a>
+    </article>
+    <article class="card-b">
+      <h2>音色录制</h2>
+      <p>单选语种后自动枚举该语种「可能候选上屏」的全部符号组合，汉语与粤语精确到声调；逐条录音、试听、删除，一键打包成 ZIP 迁移到其他设备。</p>
+      <a href="record.html" target="_self">开始录制 →</a>
+    </article>
+    <article class="card-b">
+      <h2>音色优先级</h2>
+      <p>音色展示框可设定「本地 / 内置 / 系统」优先级：本地命中则播放录制音频，未命中回退系统语音；内置音色由管理员后续维护，当前置灰不可用。</p>
+      <a href="index.html" target="_self">查看音色面板 →</a>
+    </article>
+  </div>
+
+  <div class="split-b">
+    <div class="split-card">
+      <h2>为什么用盲文做中介</h2>
+      <p>盲文是成熟的六位编码，64 格天然适合做输入指令集。把它与语种解耦后，一套键位即可覆盖拉丁、西里尔、阿拉伯、注音、粤拼、片假名等完全不同的书写系统。</p>
+    </div>
+    <div class="split-card">
+      <h2>为什么纯前端</h2>
+      <p>无 Node、无 npm、无第三方库，双击 HTML 即可运行；朗读走 Web Speech API，录音走 MediaRecorder 并存入本机 IndexedDB，学习数据不出浏览器。</p>
+    </div>
+    <div class="split-card">
+      <h2>现阶段暂未加入汉字候选</h2>
+      <p>汉语现在上屏注音符号、粤语上屏 LSHK 粤拼、日语上屏片假名，这些都只是现阶段的折衷表示：汉语、日语、越南语乃至<a href="https://github.com/MingeoY/E-stacio/" target="_blank" rel="noopener">汉字化世界语</a>后续都可能引入汉字候选，届时同一套盲文输入可以直接对应到汉字词条。</p>
+    </div>
+  </div>
+
+  <div class="footer-b">
+    <p>码表依据 <i>World Braille Usage, Third Edition</i> 逐语种核对（<a href="https://www.perkins.org/resource/world-braille-usage/" target="_blank" rel="noopener">perkins.org 官方页面</a>）。</p>
+    <a class="btn-primary" href="https://github.com/MingeoY/braille-input-method" target="_blank" rel="noopener">github.com/MingeoY/braille-input-method</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // 视觉：13 个数据键 × 5 个方位 = 65 个圆圈，圈内为该键对应盲符
+  var grid65 = document.querySelector('.eq-visual-65');
+  if (grid65) {
+    var columns = [
+      ['1号键', ['⠁', '⠅', '⠥', '⠡', '⠂']],
+      ['2号键', ['⠃', '⠇', '⠧', '⠣', '⠆']],
+      ['3号键', ['⠉', '⠍', '⠭', '⠩', '⠒']],
+      ['4号键', ['⠙', '⠝', '⠽', '⠹', '⠲']],
+      ['5号键', ['⠑', '⠕', '⠵', '⠱', '⠢']],
+      ['6号键', ['⠋', '⠏', '⠯', '⠫', '⠖']],
+      ['7号键', ['⠛', '⠟', '⠿', '⠻', '⠶']],
+      ['8号键', ['⠓', '⠗', '⠷', '⠳', '⠦']],
+      ['9号键', ['⠊', '⠎', '⠮', '⠪', '⠔']],
+      ['0号键', ['⠚', '⠞', '⠾', '⠺', '⠴']],
+      ['附加1键', ['⠈', '⠌', '⠬', '⠨', '⠐']],
+      ['附加2键', ['⠘', '⠜', '⠼', '⠸', '⠰']],
+      ['空方键', ['⠀', '⠄', '⠤', '⠠', '⠀']]
+    ];
+    var dirs = ['中央', '左', '上', '右', '下'];
+    for (var row = 0; row < 5; row++) {
+      for (var col = 0; col < columns.length; col++) {
+        var circle = document.createElement('span');
+        circle.className = 'eq-circle';
+        circle.textContent = columns[col][1][row];
+        circle.title = columns[col][0] + '·' + dirs[row] + ' ' + columns[col][1][row];
+        grid65.appendChild(circle);
+      }
+    }
+  }
+
+  // 视觉：13 个数据键 + 模式键 + 回车键 = 15 = 3 × 5
+  var grid15 = document.querySelector('.eq-visual-15');
+  if (grid15) {
+    var layout = ['d', 'd', 'd', 'd', 'd', 'f', 'd', 'd', 'd', 'f', 'd', 'd', 'd', 'd', 'd'];
+    layout.forEach(function (kind, index) {
+      var cell = document.createElement('span');
+      cell.className = 'eq-cell' + (kind === 'f' ? ' is-func' : '');
+      if (kind === 'f') cell.textContent = index === 5 ? '模' : '⏎';
+      grid15.appendChild(cell);
+    });
+  }
+
+  window.BrailleTheme.bind(document.getElementById('themeSwitch'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+/* 音色录制页 */
+
+.record-workspace {
+  display: grid;
+  gap: 14px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 16px 32px;
+}
+
+/* ---------- 录制设置 ---------- */
+.record-setup-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 12px 14px 6px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field-label {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.field select {
+  max-width: 260px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ---------- 批量操作 ---------- */
+.record-tools-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 8px;
+}
+
+.search {
+  flex: 1 1 260px;
+  min-width: 180px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.filter-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-chip:hover { border-color: var(--border-hover); color: var(--ink); }
+
+.filter-chip.is-on {
+  background: var(--accent-soft);
+  border-color: var(--border-on);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.record-status {
+  min-height: 18px;
+  padding: 0 14px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- 条目列表 ---------- */
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 16px;
+}
+
+.record-group { display: flex; flex-direction: column; gap: 4px; }
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.group-head .group-count { font-weight: 400; font-size: 11px; color: var(--text-soft); }
+
+.record-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.record-row:nth-child(odd) { background: var(--surface-3); }
+.record-row.is-done { background: var(--accent-soft); }
+
+.row-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 16px;
+}
+
+.row-cells {
+  font-family: var(--braille-font);
+  font-size: 15px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.row-state {
+  min-width: 56px;
+  color: var(--text-soft);
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.record-row.is-done .row-state { color: var(--accent); }
+
+.row-actions { display: inline-flex; gap: 4px; }
+
+.row-btn {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.row-btn:hover { border-color: var(--border-hover); color: var(--ink); }
+.row-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.row-btn:disabled:hover { border-color: var(--line); color: var(--muted); }
+
+.row-btn.is-recording,
+.record-row.is-recording .is-rec {
+  border-color: var(--warn);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.more-btn {
+  align-self: flex-start;
+  margin: 2px 0 4px;
+  padding: 3px 10px;
+  border: 1px dashed var(--border-hover);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.more-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 700px) {
+  .record-workspace { padding: 8px 10px 28px; }
+  .record-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text cells" "state actions"; row-gap: 4px; }
+  .row-text { grid-area: text; }
+  .row-cells { grid-area: cells; text-align: right; }
+  .row-state { grid-area: state; text-align: left; }
+  .row-actions { grid-area: actions; justify-self: end; }
+}

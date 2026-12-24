@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>音色录制 · 盲文中介多语种输入</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="record.css">
+<script src="core/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>音色录制</h1>
+    <p class="sub">为单一语种的全部可上屏符号录制本地语音 · 批量导入导出</p>
+  </div>
+  <div class="topbar-side">
+    <nav class="sitenav" aria-label="站点导航">
+      <a href="index.html" target="_self">键盘输入</a>
+      <a href="record.html" class="is-active" target="_self">音色录制</a>
+      <a href="about.html" target="_self">关于项目</a>
+    </nav>
+    <div class="topbar-controls">
+      <div class="theme-switch" id="themeSwitch" role="group" aria-label="主题">
+        <button type="button" class="theme-btn" data-theme="light">浅色</button>
+        <button type="button" class="theme-btn" data-theme="dark">深色</button>
+        <button type="button" class="theme-btn" data-theme="system">跟随系统</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="workspace record-workspace">
+  <section class="panel record-setup" aria-label="录制设置">
+    <div class="panel-head">
+      <span>录制设置</span>
+      <span class="muted" id="micState">麦克风：未授权</span>
+    </div>
+    <div class="record-setup-body">
+      <label class="field">
+        <span class="field-label">语种（单选）</span>
+        <select id="langSelect" aria-label="语种"></select>
+      </label>
+      <div class="field">
+        <span class="field-label">当前语种进度</span>
+        <span class="muted" id="langStat">—</span>
+      </div>
+      <div class="field">
+        <span class="field-label">本机录音总量</span>
+        <span class="muted" id="globalStat">—</span>
+      </div>
+    </div>
+    <p class="hint">录音只存本机浏览器（IndexedDB），不会上传；换设备或清理浏览器数据前请先导出。点条目「录音」开始，再点「停止」保存，最长 6 秒自动停止。内置音色由管理员后续维护，当前仅有本地录制与系统语音两路。</p>
+  </section>
+
+  <section class="panel record-tools" aria-label="批量操作">
+    <div class="panel-head">
+      <span>批量操作</span>
+      <span class="muted">ZIP = manifest.json + 音频文件</span>
+    </div>
+    <div class="record-tools-body">
+      <input type="search" id="searchInput" class="search" placeholder="搜索明文或盲符，如 ma / ㄇㄚ / ⠍⠁">
+      <div class="tools">
+        <button type="button" class="tool" id="btnExportLang">导出当前语种</button>
+        <button type="button" class="tool" id="btnExportAll">导出全部</button>
+        <button type="button" class="tool" id="btnImport">导入 ZIP</button>
+        <input type="file" id="fileInput" accept=".zip,application/zip" hidden>
+      </div>
+    </div>
+    <div class="filters" id="groupFilter" role="group" aria-label="分组筛选"></div>
+    <div class="record-status" id="recordStatus" aria-live="polite"></div>
+  </section>
+
+  <section class="panel record-list-panel" aria-label="待录条目">
+    <div class="panel-head">
+      <span>待录条目</span>
+      <span class="muted" id="listSummary"></span>
+    </div>
+    <div class="record-list" id="recordList"></div>
+  </section>
+</main>
+
+<script src="core/data-extra.js"></script>
+<script src="core/data.js"></script>
+<script src="core/engine.js"></script>
+<script src="core/zip.js"></script>
+<script src="core/voice-store.js"></script>
+<script src="core/record-entries.js"></script>
+<script src="record.js"></script>
+</body>
+</html>

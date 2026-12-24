@@ -1,0 +1,228 @@
+/* 关于项目页：卡片风格（历史风格 A / C 已归档至 Archive/） */
+
+.about-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------------- 头部 ---------------- */
+.hero-b {
+  padding: 40px 34px;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #2457d6 0%, #5b3fd0 58%, #8a2be2 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 40px rgba(36, 87, 214, 0.26);
+}
+
+.hero-eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  opacity: 0.78;
+}
+
+.hero-b h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.25; }
+
+.hero-lead {
+  margin: 0 0 22px;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.85;
+  opacity: 0.92;
+}
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn-primary {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1b2a5a;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-ghost {
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* ---------------- 指标 ---------------- */
+.stats-b {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat-b {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.stat-b b { display: block; color: var(--accent); font-size: 26px; line-height: 1.2; }
+.stat-b span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+/* ---------------- 两个核心等式 ---------------- */
+.equations { display: flex; flex-direction: column; gap: 12px; }
+
+.section-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.equation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.equation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.eq-label {
+  margin: 0;
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.eq-formula {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.eq-formula sup { font-size: 14px; }
+
+.eq-desc { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+
+.eq-caption { margin: 0; color: var(--text-soft); font-size: 11px; }
+
+.eq-visual { display: grid; gap: 5px; padding: 6px 0 2px; }
+
+.eq-visual-65 { grid-template-columns: repeat(13, 1fr); gap: 4px; }
+
+/* 65 个位置：圆圈内为该键对应方位的盲符 */
+.eq-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border-on);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--braille-font);
+  font-size: clamp(13px, 1.7vw, 21px);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.eq-visual-15 { grid-template-columns: repeat(5, 1fr); }
+
+.eq-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.eq-cell.is-func {
+  background: var(--accent-soft);
+  border-color: var(--border-on);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------------- 功能卡片 ---------------- */
+.cards-b {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.card-b {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.card-b h2 { margin: 0 0 8px; font-size: 16px; }
+.card-b p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.card-b a { color: var(--accent); font-size: 13px; text-decoration: none; }
+
+/* ---------------- 设计取舍 ---------------- */
+.split-b {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.split-card {
+  padding: 20px;
+  border: 1px dashed var(--border-hover);
+  border-radius: 18px;
+  background: var(--surface-2);
+}
+
+.split-card h2 { margin: 0 0 8px; font-size: 15px; }
+.split-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+
+/* ---------------- 页脚 ---------------- */
+.footer-b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--surface-3);
+}
+
+.footer-b p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.footer-b a { color: var(--accent); }
+.footer-b .btn-primary { background: var(--accent); color: #ffffff; }
+
+@media (max-width: 860px) {
+  .hero-b { padding: 28px 22px; }
+  .hero-b h1 { font-size: 25px; }
+  .eq-formula { font-size: 24px; }
+}
