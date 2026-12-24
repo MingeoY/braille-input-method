@@ -1,4 +1,4 @@
-/* 地区偏好分组，来源 Local/国家分组-盲文方案并集.md */
+/* 地区偏好分组：按国家 / 盲文方案并集整理，码表依据 World Braille Usage, Third Edition */
 (function (global) {
   'use strict';
   global.BRAILLE_REGIONS = [

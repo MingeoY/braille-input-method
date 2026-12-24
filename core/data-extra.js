@@ -1,4 +1,4 @@
-/* 自动提取自 Local/码表核对-多国复用&国别·有字形.md 与 码表核对-国别·无字形.md；文本提取异常的语种仅保留占位按钮 */
+/* 自动提取自 World Braille Usage, Third Edition 的多国复用与国别核对稿；文本提取异常的语种仅保留占位按钮 */
 (function (global) {
   'use strict';
   global.BRAILLE_EXTRA_LANGUAGES = [
