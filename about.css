@@ -155,7 +155,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
+  /* 与左卡 13×5 圆圈阵列等比：3 行 ≈ 5 行圆圈的总高，两卡并排时高度一致 */
+  aspect-ratio: 1.6 / 1;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-2);
@@ -170,7 +171,7 @@
   background: var(--panel);
   color: var(--ink);
   font-family: var(--braille-font);
-  font-size: clamp(15px, 1.5vw, 20px);
+  font-size: clamp(20px, 2.6vw, 38px);
   line-height: 1;
 }
 
@@ -178,6 +179,7 @@
   background: var(--accent-soft);
   border-color: var(--border-on);
   color: var(--accent);
+  font-size: clamp(14px, 1.6vw, 20px);
   font-weight: 600;
 }
 
