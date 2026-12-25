@@ -155,12 +155,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 30px;
+  height: 34px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-2);
   color: var(--text-soft);
   font-size: 12px;
+  overflow: hidden;
+}
+
+/* 数据键：显示「编码容量」第一行（中央）盲符，左右两列互为镜像 */
+.eq-cell.is-key {
+  border-color: var(--border-on);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--braille-font);
+  font-size: clamp(15px, 1.5vw, 20px);
+  line-height: 1;
 }
 
 .eq-cell.is-func {
