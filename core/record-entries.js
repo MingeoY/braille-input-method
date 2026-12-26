@@ -167,16 +167,29 @@
     }
 
     var marks = profile.marks || {};
+    // 大写号 / 希腊字母标记的格位（如 zh 的 ⠠、⠨），条目格串需带上前置标记才与实际输入一致
+    function markerSign(word) {
+      var keys = Object.keys(marks);
+      for (var i = 0; i < keys.length; i++) {
+        if (String(marks[keys[i]]).indexOf(word) >= 0) return keys[i];
+      }
+      return '';
+    }
     var hasCapital = Object.keys(marks).some(function (k) {
       return String(marks[k]).indexOf('大写') >= 0;
     });
     if (hasCapital) {
+      var capitalSign = markerSign('大写');
       var capProbe = probeFor(code);
       capProbe.capitalMode = true;
       capProbe.capitalLang = code;
-      Object.keys(profile.cells || {}).forEach(function (cell) {
+      // 汉语/yue 的大写号输出英语式大写字母（engine.capitalCell 取 en 码表），故按 en 码表枚举
+      var capMap = (code === 'zh' || code === 'yue')
+        ? (DATA.profiles.en && DATA.profiles.en.cells)
+        : profile.cells;
+      Object.keys(capMap || {}).forEach(function (cell) {
         var up = capProbe.capitalCell(cell);
-        if (up && up.length === 1) add('capital', '大写字母', cell, [up]);
+        if (up && up.length === 1) add('capital', '大写字母', capitalSign + cell, [up]);
       });
     }
 
@@ -184,13 +197,15 @@
       return String(marks[k]).indexOf('希腊') >= 0;
     });
     if (hasGreek && DATA.greek && DATA.greek.cells) {
+      var greekSign = markerSign('希腊');
       Object.keys(DATA.greek.cells).forEach(function (cell) {
-        add('greek', '希腊字母', cell, [DATA.greek.cells[cell]]);
+        add('greek', '希腊字母', greekSign + cell, [DATA.greek.cells[cell]]);
       });
     }
 
+    // 数字号统一为 DATA.numberSign（⠼），与键盘上先按数字号再按数字的输入一致
     Object.keys(DATA.digits || {}).forEach(function (cell) {
-      add('digits', '数字', cell, [DATA.digits[cell]]);
+      add('digits', '数字', (DATA.numberSign || '⠼') + cell, [DATA.digits[cell]]);
     });
 
     groups = groups.filter(function (g) { return g.items.length; });

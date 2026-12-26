@@ -22,6 +22,7 @@
     this.greekLang = '';
     this.capitalMode = false;
     this.capitalLang = '';
+    this.modeSign = ''; // 进入数字/希腊/大写模式时所按的前置点位（如 ⠼、⠨、⠠），上屏时随首个符号一起保留
     this.selection = 0;
     this.cache = null;
     this.cursor = -1; // -1 表示置于盲文输出末尾
@@ -100,11 +101,16 @@
       this.greekLang = '';
       this.capitalMode = false;
       this.capitalLang = '';
+      this.modeSign = '';
     },
 
     decodeModeBuffer: function () {
       var out = '';
-      for (var i = 0; i < this.buffer.length; i++) {
+      // 缓冲区开头可能是模式前置点位，解码时跳过
+      var start = (this.modeSign && this.buffer.slice(0, this.modeSign.length) === this.modeSign)
+        ? this.modeSign.length
+        : 0;
+      for (var i = start; i < this.buffer.length; i++) {
         var ch = this.buffer.charAt(i);
         if (this.numberMode) {
           if (!DATA.digits[ch]) return '';
@@ -123,15 +129,20 @@
     },
 
     flushModeBuffer: function () {
-      if (!this.buffer) return;
+      if (!this.buffer) {
+        this.modeSign = '';
+        return;
+      }
       var text = this.decodeModeBuffer();
       if (text) this.committed.push({ text: text, cells: this.buffer });
       this.buffer = '';
+      this.modeSign = '';
     },
 
     backspace: function () {
       if (this.buffer.length) {
         this.buffer = this.buffer.slice(0, -1);
+        if (!this.buffer) this.modeSign = '';
         this.reset();
         return;
       }
@@ -186,7 +197,7 @@
         this.greekLang = '';
         this.capitalMode = false;
         this.capitalLang = '';
-        this.consume(cand.to);
+        this.keepModeSign(cand.to);
         return cand;
       }
       if (cand.kind === 'mark') {
@@ -204,12 +215,21 @@
           this.greekMode = false;
           this.greekLang = '';
         }
-        this.consume(cand.to);
+        this.keepModeSign(cand.to);
         return cand;
       }
       this.commitText(cand.text, this.buffer.slice(0, cand.to));
       this.consume(cand.to);
+      // 模式内首个符号已连同前置点位一起上屏，后续符号不再重复点位
+      if (this.activeMode()) this.modeSign = '';
       return cand;
+    },
+
+    // 进入数字/希腊/大写模式：把前置点位留在缓冲区，随首个符号一起上屏
+    keepModeSign: function (count) {
+      this.modeSign = this.buffer.slice(0, count);
+      this.buffer = this.modeSign;
+      this.reset();
     },
 
     insertNewline: function () {
