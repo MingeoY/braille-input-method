@@ -931,10 +931,31 @@
 
   /* ---------------- 上屏与朗读 ---------------- */
   var ZH_TONE_MARK = { 'ˉ': '1', 'ˊ': '2', 'ˇ': '3', 'ˋ': '4' };
-  // 不带调时按《国家通用盲文》的省写声调（阴平）优先，再依次检索去声、阳平、上声
+  // 《国家通用盲文方案》10.2 声调省写：不带调的音节读的就是该声母类别省写的那个调
+  // 10.2.1 声母 f 省写阴平；10.2.2 声母 p/m/t/n/h/q/ch/r/c 省写阳平（tóu 除外）；
+  // 10.2.3 声母 b/d/l/g/k/j/x/zh/sh/z/s 省写去声；10.2.4 韵母自成音节省写去声
+  var ZH_OMIT_BY_INITIAL = {
+    'ㄈ': '1',
+    'ㄆ': '2', 'ㄇ': '2', 'ㄊ': '2', 'ㄋ': '2', 'ㄏ': '2', 'ㄑ': '2', 'ㄔ': '2', 'ㄖ': '2', 'ㄘ': '2',
+    'ㄅ': '4', 'ㄉ': '4', 'ㄌ': '4', 'ㄍ': '4', 'ㄎ': '4', 'ㄐ': '4', 'ㄒ': '4', 'ㄓ': '4', 'ㄕ': '4', 'ㄗ': '4', 'ㄙ': '4'
+  };
+  // 10.2.5 / 10.2.6：这几个韵母自成音节省写自身声调；ㄛ 全声调省写，无法唯一定调
+  var ZH_OMIT_ZERO = { 'ㄧ': '1', 'ㄦ': '2', 'ㄨㄛ': '3', 'ㄧㄝ': '3', 'ㄧㄡ': '3', 'ㄛ': '' };
+  // 省写调在按调表里找不到对应字时的兜底检索顺序
   var ZH_TONE_ORDER = ['1', '4', '2', '3'];
 
-  // 注音 → 代表汉字：带调按调取字，不带调按省写声调顺序检索，未收录回退单字表
+  // 不带调音节的省写声调；返回空串表示该音节没有固定的省写调（如 tóu、o 系列）
+  function zhOmittedTone(base) {
+    if (ZH_OMIT_ZERO.hasOwnProperty(base)) return ZH_OMIT_ZERO[base];
+    if (base === 'ㄊㄡ') return '';
+    var head = base.charAt(0);
+    if (ZH_OMIT_BY_INITIAL.hasOwnProperty(head)) return ZH_OMIT_BY_INITIAL[head];
+    if (/^[ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ]/.test(head)) return '4';
+    return '';
+  }
+
+  // 注音 → 代表汉字：带调按该调取字；不带调先按省写声调取字，
+  // 再按 阴平 → 去声 → 阳平 → 上声 兜底，最后回退不带调键（单字表）
   function zhReading(text) {
     var base = '';
     var tone = '';
@@ -944,13 +965,17 @@
       else if (ZH_TONE_MARK[ch]) tone = ZH_TONE_MARK[ch];
     }
     if (!base) return text;
-    var table = DATA.say.zhTones || {};
-    var order = tone ? [tone] : ZH_TONE_ORDER;
-    for (var k = 0; k < order.length; k++) {
-      var hit = table[base + order[k]];
-      if (hit) return hit;
+    var table = DATA.say.zh || {};
+    var order = tone ? [tone] : [];
+    var omitted = tone ? '' : zhOmittedTone(base);
+    if (omitted && order.indexOf(omitted) < 0) order.push(omitted);
+    for (var k = 0; k < ZH_TONE_ORDER.length; k++) {
+      if (order.indexOf(ZH_TONE_ORDER[k]) < 0) order.push(ZH_TONE_ORDER[k]);
     }
-    return DATA.say.zh[base] || base;
+    for (var j = 0; j < order.length; j++) {
+      if (table[base + order[j]]) return table[base + order[j]];
+    }
+    return table[base] || base;
   }
 
   // 把待朗读文本换成 TTS 能读对的读音：注音/粤拼→代表汉字，标点→读音词
