@@ -1,11 +1,11 @@
-/* 自动提取自 World Braille Usage, Third Edition 的多国复用与国别核对稿；文本提取异常的语种仅保留占位按钮 */
+﻿/* 自动提取自 World Braille Usage, Third Edition 的多国复用与国别核对稿；文本提取异常的语种仅保留占位按钮 */
 (function (global) {
   'use strict';
   global.BRAILLE_EXTRA_LANGUAGES = [
     {
       "code": "af",
-      "name": "Afrikaans",
-      "note": "Afrikaans 盲文",
+      "name": "南非荷兰语（Afrikaans）",
+      "note": "南非荷兰语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -62,7 +62,7 @@
     },
     {
       "code": "am",
-      "name": "Amharic",
+      "name": "阿姆哈拉语",
       "note": "阿姆哈拉语盲文",
       "cells": {
         "⠓": "ህ",
@@ -400,15 +400,15 @@
     },
     {
       "code": "as",
-      "name": "Assamese",
+      "name": "阿萨姆语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "az",
-      "name": "Azerbaijani",
-      "note": "Azerbaijani 盲文",
+      "name": "阿塞拜疆语",
+      "note": "阿塞拜疆语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -457,8 +457,8 @@
     },
     {
       "code": "be",
-      "name": "Belarusian",
-      "note": "Belarusian 盲文",
+      "name": "白俄罗斯语",
+      "note": "白俄罗斯语盲文",
       "cells": {
         "⠁": "а",
         "⠵": "з",
@@ -505,8 +505,8 @@
     },
     {
       "code": "bem",
-      "name": "Chibemba",
-      "note": "Chibemba 盲文",
+      "name": "本巴语（Chibemba）",
+      "note": "本巴语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -541,8 +541,8 @@
     },
     {
       "code": "bg",
-      "name": "Bulgarian",
-      "note": "Bulgarian 盲文",
+      "name": "保加利亚语",
+      "note": "保加利亚语盲文",
       "cells": {
         "⠁": "а",
         "⠊": "и",
@@ -587,8 +587,8 @@
     },
     {
       "code": "bik",
-      "name": "Bicol",
-      "note": "Bicol 盲文",
+      "name": "比科尔语（Bicol）",
+      "note": "比科尔语盲文",
       "cells": {
         "⠁": "a",
         "⠅": "k",
@@ -634,21 +634,21 @@
     },
     {
       "code": "bn-bd",
-      "name": "Bengali (Bangladesh)",
-      "note": "文字提取异常，暂未支持该文字",
+      "name": "孟加拉语🇧🇩",
+      "note": "孟加拉语（孟加拉国）盲文；文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "bn-in",
-      "name": "Bengali (India)",
-      "note": "文字提取异常，暂未支持该文字",
+      "name": "孟加拉语🇮🇳",
+      "note": "孟加拉语（印度）盲文；文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "bo",
-      "name": "Tibetan",
+      "name": "藏语",
       "note": "藏语盲文",
       "cells": {
         "⠅": "ཀ",
@@ -691,8 +691,8 @@
     },
     {
       "code": "bs",
-      "name": "Bosnian",
-      "note": "Bosnian 盲文",
+      "name": "波斯尼亚语",
+      "note": "波斯尼亚语盲文",
       "cells": {
         "⠁": "а",
         "⠛": "г",
@@ -728,8 +728,8 @@
     },
     {
       "code": "bsr",
-      "name": "Bassar",
-      "note": "Bassar 盲文",
+      "name": "巴萨尔语（Bassar）",
+      "note": "巴萨尔语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -766,8 +766,8 @@
     },
     {
       "code": "ca",
-      "name": "Catalan",
-      "note": "Catalan 盲文",
+      "name": "加泰罗尼亚语",
+      "note": "加泰罗尼亚语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -812,8 +812,8 @@
     },
     {
       "code": "ceb",
-      "name": "Cebuano",
-      "note": "Cebuano 盲文",
+      "name": "宿务语",
+      "note": "宿务语盲文",
       "cells": {
         "⠁": "a",
         "⠅": "k",
@@ -859,8 +859,8 @@
     },
     {
       "code": "cs",
-      "name": "Czech",
-      "note": "Czech 盲文",
+      "name": "捷克语",
+      "note": "捷克语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -919,8 +919,8 @@
     },
     {
       "code": "cy",
-      "name": "Welsh Gaelic",
-      "note": "Welsh Gaelic 盲文",
+      "name": "威尔士语",
+      "note": "威尔士语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -970,8 +970,8 @@
     },
     {
       "code": "da",
-      "name": "Danish",
-      "note": "Danish 盲文",
+      "name": "丹麦语",
+      "note": "丹麦语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -1018,8 +1018,8 @@
     },
     {
       "code": "de",
-      "name": "German",
-      "note": "German 盲文",
+      "name": "德语",
+      "note": "德语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -1065,8 +1065,8 @@
     },
     {
       "code": "dga",
-      "name": "Dagaare",
-      "note": "Dagaare 盲文",
+      "name": "达加雷语（Dagaare）",
+      "note": "达加雷语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -1103,8 +1103,8 @@
     },
     {
       "code": "dob",
-      "name": "Dobuan",
-      "note": "Dobuan 盲文",
+      "name": "多布语（Dobuan）",
+      "note": "多布语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -1136,7 +1136,7 @@
     },
     {
       "code": "dz",
-      "name": "Dzongkha",
+      "name": "宗喀语",
       "note": "宗喀语盲文",
       "cells": {
         "⠅": "ཀ",
@@ -1190,8 +1190,8 @@
     },
     {
       "code": "ee",
-      "name": "Ewé",
-      "note": "Ewé 盲文",
+      "name": "埃维语（Ewé）",
+      "note": "埃维语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -1276,8 +1276,8 @@
     },
     {
       "code": "et",
-      "name": "Estonian",
-      "note": "Estonian 盲文",
+      "name": "爱沙尼亚语",
+      "note": "爱沙尼亚语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -1327,8 +1327,8 @@
     },
     {
       "code": "eu",
-      "name": "Basque",
-      "note": "Basque 盲文",
+      "name": "巴斯克语",
+      "note": "巴斯克语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -1357,7 +1357,7 @@
     },
     {
       "code": "fa",
-      "name": "Farsi",
+      "name": "波斯语",
       "note": "波斯语盲文",
       "cells": {
         "⠜": "آ",
@@ -1403,8 +1403,8 @@
     },
     {
       "code": "fi",
-      "name": "Finnish",
-      "note": "Finnish 盲文",
+      "name": "芬兰语",
+      "note": "芬兰语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -1451,8 +1451,8 @@
     },
     {
       "code": "fo",
-      "name": "Faroese",
-      "note": "Faroese 盲文",
+      "name": "法罗语",
+      "note": "法罗语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -1497,8 +1497,8 @@
     },
     {
       "code": "ga",
-      "name": "Irish Gaelic",
-      "note": "Irish Gaelic 盲文",
+      "name": "爱尔兰语",
+      "note": "爱尔兰语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -1543,8 +1543,8 @@
     },
     {
       "code": "gaa",
-      "name": "Ga",
-      "note": "Ga 盲文",
+      "name": "加语（Ga）",
+      "note": "加语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -1583,8 +1583,8 @@
     },
     {
       "code": "gl",
-      "name": "Galician",
-      "note": "Galician 盲文",
+      "name": "加利西亚语",
+      "note": "加利西亚语盲文",
       "cells": {
         "⠁": "a",
         "⠚": "j",
@@ -1623,8 +1623,8 @@
     },
     {
       "code": "gn",
-      "name": "Guaraní",
-      "note": "Guaraní 盲文",
+      "name": "瓜拉尼语",
+      "note": "瓜拉尼语盲文",
       "cells": {
         "⠁": "a",
         "⠻": "ñ",
@@ -1665,15 +1665,15 @@
     },
     {
       "code": "gu",
-      "name": "Gujarati",
+      "name": "古吉拉特语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "ha",
-      "name": "Hausa",
-      "note": "Hausa 盲文",
+      "name": "豪萨语",
+      "note": "豪萨语盲文",
       "cells": {
         "⠁": "a",
         "⠋": "f",
@@ -1714,8 +1714,8 @@
     },
     {
       "code": "haw",
-      "name": "Hawaiian",
-      "note": "Hawaiian 盲文",
+      "name": "夏威夷语",
+      "note": "夏威夷语盲文",
       "cells": {
         "⠁": "a",
         "⠍": "m",
@@ -1741,22 +1741,22 @@
     },
     {
       "code": "he",
-      "name": "Hebrew",
+      "name": "希伯来语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "hi",
-      "name": "Hindi",
+      "name": "印地语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "hil",
-      "name": "Hiligaynon",
-      "note": "Hiligaynon 盲文",
+      "name": "希利盖农语（Hiligaynon）",
+      "note": "希利盖农语盲文",
       "cells": {
         "⠁": "a",
         "⠅": "k",
@@ -1802,8 +1802,8 @@
     },
     {
       "code": "hr",
-      "name": "Croatian",
-      "note": "Croatian 盲文",
+      "name": "克罗地亚语",
+      "note": "克罗地亚语盲文",
       "cells": {
         "⠁": "a",
         "⠋": "f",
@@ -1856,8 +1856,8 @@
     },
     {
       "code": "hu",
-      "name": "Hungarian",
-      "note": "Hungarian 盲文",
+      "name": "匈牙利语",
+      "note": "匈牙利语盲文",
       "cells": {
         "⠁": "a",
         "⠈": "á",
@@ -1914,8 +1914,8 @@
     },
     {
       "code": "hui",
-      "name": "Huli",
-      "note": "Huli 盲文",
+      "name": "胡里语（Huli）",
+      "note": "胡里语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -1948,8 +1948,8 @@
     },
     {
       "code": "hy",
-      "name": "Armenian",
-      "note": "Armenian 盲文",
+      "name": "亚美尼亚语",
+      "note": "亚美尼亚语盲文",
       "cells": {
         "⠁": "ա",
         "⠊": "ի",
@@ -2007,8 +2007,8 @@
     },
     {
       "code": "id",
-      "name": "Bahasa Indonesia",
-      "note": "Bahasa Indonesia 盲文",
+      "name": "印度尼西亚语",
+      "note": "印度尼西亚语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -2051,8 +2051,8 @@
     },
     {
       "code": "ig",
-      "name": "Igbo",
-      "note": "Igbo 盲文",
+      "name": "伊博语",
+      "note": "伊博语盲文",
       "cells": {
         "⠁": "a",
         "⠣": "gh",
@@ -2095,8 +2095,8 @@
     },
     {
       "code": "ik",
-      "name": "Iñupiaq",
-      "note": "Iñupiaq 盲文",
+      "name": "伊努皮亚克语（Iñupiaq）",
+      "note": "伊努皮亚克语盲文",
       "cells": {
         "⠁": "a",
         "⠷": "ḷ",
@@ -2138,8 +2138,8 @@
     },
     {
       "code": "ilo",
-      "name": "Ilocano",
-      "note": "Ilocano 盲文",
+      "name": "伊洛卡诺语",
+      "note": "伊洛卡诺语盲文",
       "cells": {
         "⠁": "a",
         "⠅": "k",
@@ -2185,8 +2185,8 @@
     },
     {
       "code": "is",
-      "name": "Icelandic",
-      "note": "Icelandic 盲文",
+      "name": "冰岛语",
+      "note": "冰岛语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -2241,8 +2241,8 @@
     },
     {
       "code": "it",
-      "name": "Italian",
-      "note": "Italian 盲文",
+      "name": "意大利语",
+      "note": "意大利语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -2300,8 +2300,8 @@
     },
     {
       "code": "ka",
-      "name": "Georgian",
-      "note": "Georgian 盲文",
+      "name": "格鲁吉亚语",
+      "note": "格鲁吉亚语盲文",
       "cells": {
         "⠁": "ა",
         "⠅": "კ",
@@ -2346,8 +2346,8 @@
     },
     {
       "code": "kbp",
-      "name": "Kabiyé",
-      "note": "Kabiyé 盲文",
+      "name": "卡比耶语（Kabiyé）",
+      "note": "卡比耶语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -2394,8 +2394,8 @@
     },
     {
       "code": "kdh",
-      "name": "Tem",
-      "note": "Tem 盲文",
+      "name": "特姆语（Tem）",
+      "note": "特姆语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -2441,8 +2441,8 @@
     },
     {
       "code": "kk",
-      "name": "Kazakh",
-      "note": "Kazakh 盲文",
+      "name": "哈萨克语",
+      "note": "哈萨克语盲文",
       "cells": {
         "⠁": "а",
         "⠊": "и",
@@ -2499,8 +2499,8 @@
     },
     {
       "code": "kl",
-      "name": "Greenlandic",
-      "note": "Greenlandic 盲文",
+      "name": "格陵兰语",
+      "note": "格陵兰语盲文",
       "cells": {
         "⠁": "a",
         "⠍": "m",
@@ -2547,22 +2547,22 @@
     },
     {
       "code": "km",
-      "name": "Khmer",
+      "name": "高棉语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "kn",
-      "name": "Kannada",
+      "name": "卡纳达语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "ko",
-      "name": "Korean",
-      "note": "韩国语盲文",
+      "name": "韩语",
+      "note": "韩语盲文",
       "cells": {
         "⠈": "ㄱ",
         "⠠": "ㅅ",
@@ -2623,8 +2623,8 @@
     },
     {
       "code": "kqn",
-      "name": "Kikaonde",
-      "note": "Kikaonde 盲文",
+      "name": "卡翁德语（Kikaonde）",
+      "note": "卡翁德语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -2664,8 +2664,8 @@
     },
     {
       "code": "ksd",
-      "name": "Kuanua",
-      "note": "Kuanua 盲文",
+      "name": "库阿努阿语（Kuanua）",
+      "note": "库阿努阿语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -2696,8 +2696,8 @@
     },
     {
       "code": "ky",
-      "name": "Kyrgyz",
-      "note": "Kyrgyz 盲文",
+      "name": "吉尔吉斯语",
+      "note": "吉尔吉斯语盲文",
       "cells": {
         "⠁": "а",
         "⠒": ["и", ":"],
@@ -2747,15 +2747,15 @@
     },
     {
       "code": "lb",
-      "name": "Luxembourgish",
+      "name": "卢森堡语",
       "note": "不支持八点盲文，暂未支持该语种",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "lg",
-      "name": "Luganda",
-      "note": "Luganda 盲文",
+      "name": "卢干达语",
+      "note": "卢干达语盲文",
       "cells": {
         "⠁": "a",
         "⠚": "j",
@@ -2797,15 +2797,15 @@
     },
     {
       "code": "lo",
-      "name": "Lao",
+      "name": "老挝语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "loz",
-      "name": "Silozi",
-      "note": "Silozi 盲文",
+      "name": "洛齐语（Silozi）",
+      "note": "洛齐语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -2846,8 +2846,8 @@
     },
     {
       "code": "lt",
-      "name": "Lithuanian",
-      "note": "Lithuanian 盲文",
+      "name": "立陶宛语",
+      "note": "立陶宛语盲文",
       "cells": {
         "⠁": "a",
         "⠋": "f",
@@ -2900,8 +2900,8 @@
     },
     {
       "code": "lue",
-      "name": "Luvale",
-      "note": "Luvale 盲文",
+      "name": "卢瓦勒语（Luvale）",
+      "note": "卢瓦勒语盲文",
       "cells": {
         "⠁": "a",
         "⠚": "j",
@@ -2944,8 +2944,8 @@
     },
     {
       "code": "lun",
-      "name": "Lunda",
-      "note": "Lunda 盲文",
+      "name": "隆达语（Lunda）",
+      "note": "隆达语盲文",
       "cells": {
         "⠁": "a",
         "⠚": "j",
@@ -2986,8 +2986,8 @@
     },
     {
       "code": "lv",
-      "name": "Latvian",
-      "note": "Latvian 盲文",
+      "name": "拉脱维亚语",
+      "note": "拉脱维亚语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -3036,8 +3036,8 @@
     },
     {
       "code": "meu",
-      "name": "Motu",
-      "note": "Motu 盲文",
+      "name": "莫图语（Motu）",
+      "note": "莫图语盲文",
       "cells": {
         "⠁": "a",
         "⠿": "ḡ",
@@ -3072,8 +3072,8 @@
     },
     {
       "code": "mfq",
-      "name": "Moba",
-      "note": "Moba 盲文",
+      "name": "莫巴语（Moba）",
+      "note": "莫巴语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -3116,8 +3116,8 @@
     },
     {
       "code": "mg",
-      "name": "Malagasy",
-      "note": "Malagasy 盲文",
+      "name": "马达加斯加语",
+      "note": "马达加斯加语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -3144,8 +3144,8 @@
     },
     {
       "code": "mi",
-      "name": "Māori",
-      "note": "Māori 盲文",
+      "name": "毛利语",
+      "note": "毛利语盲文",
       "cells": {
         "⠁": "a",
         "⠱": "wh",
@@ -3181,7 +3181,7 @@
     },
     {
       "code": "mk",
-      "name": "Macedonian",
+      "name": "马其顿语",
       "note": "马其顿语盲文",
       "cells": {
         "⠁": "а",
@@ -3228,15 +3228,15 @@
     },
     {
       "code": "ml",
-      "name": "Malayalam",
+      "name": "马拉雅拉姆语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "mn",
-      "name": "Mongolian",
-      "note": "Mongolian 盲文",
+      "name": "蒙古语",
+      "note": "蒙古语盲文",
       "cells": {
         "⠁": "а",
         "⠊": "и",
@@ -3281,15 +3281,15 @@
     },
     {
       "code": "mr",
-      "name": "Marathi",
+      "name": "马拉地语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "ms",
-      "name": "Malay",
-      "note": "Malay 盲文",
+      "name": "马来语",
+      "note": "马来语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -3331,8 +3331,8 @@
     },
     {
       "code": "mt",
-      "name": "Maltese",
-      "note": "Maltese 盲文",
+      "name": "马耳他语",
+      "note": "马耳他语盲文",
       "cells": {
         "⠁": "a",
         "⠣": "għ",
@@ -3380,7 +3380,7 @@
     },
     {
       "code": "my",
-      "name": "Burmese",
+      "name": "缅甸语",
       "note": "缅甸语盲文",
       "cells": {
         "⠅": "က",
@@ -3420,8 +3420,8 @@
     },
     {
       "code": "nd",
-      "name": "Ndebele",
-      "note": "Ndebele 盲文",
+      "name": "恩德贝莱语（Ndebele）",
+      "note": "恩德贝莱语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -3460,14 +3460,14 @@
     },
     {
       "code": "ne-in",
-      "name": "Nepali (India)",
-      "note": "文字提取异常，暂未支持该文字",
+      "name": "尼泊尔语🇮🇳",
+      "note": "尼泊尔语（印度）盲文；文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "ne-np",
-      "name": "Nepali (Nepal)",
+      "name": "尼泊尔语🇳🇵",
       "note": "尼泊尔语（尼泊尔）盲文",
       "cells": {
         "⠁": "अ",
@@ -3531,8 +3531,8 @@
     },
     {
       "code": "nl",
-      "name": "Dutch",
-      "note": "Dutch 盲文",
+      "name": "荷兰语",
+      "note": "荷兰语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -3590,8 +3590,8 @@
     },
     {
       "code": "no",
-      "name": "Norwegian (Bokmål & Nynorsk)",
-      "note": "挪威语盲文",
+      "name": "挪威语",
+      "note": "挪威语（Bokmål & Nynorsk）盲文",
       "cells": {
         "⠁": "a",
         "⠅": "k",
@@ -3645,8 +3645,8 @@
     },
     {
       "code": "ny",
-      "name": "Chinyanja",
-      "note": "Chinyanja 盲文",
+      "name": "尼扬贾语（Chinyanja）",
+      "note": "尼扬贾语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -3686,22 +3686,22 @@
     },
     {
       "code": "or",
-      "name": "Oriya",
+      "name": "奥里亚语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "pa",
-      "name": "Punjabi (Gurmukhi script)",
-      "note": "文字提取异常，暂未支持该文字",
+      "name": "旁遮普语",
+      "note": "旁遮普语（古尔穆基文）盲文；文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "pl",
-      "name": "Polish",
-      "note": "Polish 盲文",
+      "name": "波兰语",
+      "note": "波兰语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -3753,8 +3753,8 @@
     },
     {
       "code": "pt",
-      "name": "Portuguese",
-      "note": "Portuguese 盲文",
+      "name": "葡萄牙语",
+      "note": "葡萄牙语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -3809,8 +3809,8 @@
     },
     {
       "code": "ro",
-      "name": "Romanian",
-      "note": "Romanian 盲文",
+      "name": "罗马尼亚语",
+      "note": "罗马尼亚语盲文",
       "cells": {
         "⠁": "a",
         "⠡": "ă",
@@ -3857,8 +3857,8 @@
     },
     {
       "code": "se",
-      "name": "North Sámi",
-      "note": "North Sámi 盲文",
+      "name": "北萨米语",
+      "note": "北萨米语盲文",
       "cells": {
         "⠁": "a",
         "⠋": "f",
@@ -3905,8 +3905,8 @@
     },
     {
       "code": "si",
-      "name": "Sinhala",
-      "note": "Sinhala 盲文",
+      "name": "僧伽罗语",
+      "note": "僧伽罗语盲文",
       "cells": {
         "⠁": "අ",
         "⠥": "උ",
@@ -3978,8 +3978,8 @@
     },
     {
       "code": "sk",
-      "name": "Slovak",
-      "note": "Slovak 盲文",
+      "name": "斯洛伐克语",
+      "note": "斯洛伐克语盲文",
       "cells": {
         "⠁": "a",
         "⠇": "l",
@@ -4040,8 +4040,8 @@
     },
     {
       "code": "sl",
-      "name": "Slovene",
-      "note": "Slovene 盲文",
+      "name": "斯洛文尼亚语",
+      "note": "斯洛文尼亚语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -4087,8 +4087,8 @@
     },
     {
       "code": "sm",
-      "name": "Samoan",
-      "note": "Samoan 盲文",
+      "name": "萨摩亚语",
+      "note": "萨摩亚语盲文",
       "cells": {
         "⠁": "a",
         "⠇": "l",
@@ -4121,8 +4121,8 @@
     },
     {
       "code": "sn",
-      "name": "Shona",
-      "note": "Shona 盲文",
+      "name": "绍纳语（Shona）",
+      "note": "绍纳语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -4159,8 +4159,8 @@
     },
     {
       "code": "sq",
-      "name": "Albanian",
-      "note": "Albanian 盲文",
+      "name": "阿尔巴尼亚语",
+      "note": "阿尔巴尼亚语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -4212,7 +4212,7 @@
     },
     {
       "code": "sr",
-      "name": "Serbian",
+      "name": "塞尔维亚语",
       "note": "塞尔维亚语盲文",
       "cells": {
         "⠁": "а",
@@ -4265,8 +4265,8 @@
     },
     {
       "code": "ss",
-      "name": "Swati",
-      "note": "Swati 盲文",
+      "name": "斯威士语（Swati）",
+      "note": "斯威士语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -4306,8 +4306,8 @@
     },
     {
       "code": "st",
-      "name": "Sotho",
-      "note": "Sotho 盲文",
+      "name": "索托语（Sotho）",
+      "note": "索托语盲文",
       "cells": {
         "⠁": "a",
         "⠚": "j",
@@ -4352,8 +4352,8 @@
     },
     {
       "code": "sv",
-      "name": "Swedish",
-      "note": "Swedish 盲文",
+      "name": "瑞典语",
+      "note": "瑞典语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -4404,8 +4404,8 @@
     },
     {
       "code": "sw",
-      "name": "Kiswahili",
-      "note": "Kiswahili 盲文",
+      "name": "斯瓦希里语",
+      "note": "斯瓦希里语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -4445,7 +4445,7 @@
     },
     {
       "code": "ta-in",
-      "name": "Tamil (India)",
+      "name": "泰米尔语🇮🇳",
       "note": "泰米尔语（印度）盲文",
       "cells": {
         "⠁": "அ",
@@ -4493,7 +4493,7 @@
     },
     {
       "code": "ta-lk",
-      "name": "Tamil (Sri Lanka)",
+      "name": "泰米尔语🇱🇰",
       "note": "泰米尔语（斯里兰卡）盲文",
       "cells": {
         "⠁": "அ",
@@ -4534,15 +4534,15 @@
     },
     {
       "code": "te",
-      "name": "Telugu",
+      "name": "泰卢固语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "tg",
-      "name": "Tajik",
-      "note": "Tajik 盲文",
+      "name": "塔吉克语",
+      "note": "塔吉克语盲文",
       "cells": {
         "⠁": "а",
         "⠵": "з",
@@ -4592,15 +4592,15 @@
     },
     {
       "code": "th",
-      "name": "Thai",
+      "name": "泰语",
       "note": "文字提取异常，暂未支持该文字",
       "unsupported": true,
       "cells": {}
     },
     {
       "code": "tk",
-      "name": "Turkmen",
-      "note": "Turkmen 盲文",
+      "name": "土库曼语",
+      "note": "土库曼语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -4645,8 +4645,8 @@
     },
     {
       "code": "tl",
-      "name": "Tagalog",
-      "note": "Tagalog 盲文",
+      "name": "他加禄语",
+      "note": "他加禄语盲文",
       "cells": {
         "⠁": "a",
         "⠅": "k",
@@ -4692,8 +4692,8 @@
     },
     {
       "code": "tn",
-      "name": "Tswana",
-      "note": "Tswana 盲文",
+      "name": "茨瓦纳语（Tswana）",
+      "note": "茨瓦纳语盲文",
       "cells": {
         "⠁": "a",
         "⠚": "j",
@@ -4738,8 +4738,8 @@
     },
     {
       "code": "toi",
-      "name": "Chitonga",
-      "note": "Chitonga 盲文",
+      "name": "通加语（Chitonga）",
+      "note": "通加语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -4785,8 +4785,8 @@
     },
     {
       "code": "tpi",
-      "name": "Pidgin",
-      "note": "Pidgin 盲文",
+      "name": "托克皮辛语（Pidgin）",
+      "note": "托克皮辛语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -4822,8 +4822,8 @@
     },
     {
       "code": "tr",
-      "name": "Turkish",
-      "note": "Turkish 盲文",
+      "name": "土耳其语",
+      "note": "土耳其语盲文",
       "cells": {
         "⠁": "a",
         "⠃": "b",
@@ -4867,8 +4867,8 @@
     },
     {
       "code": "tw",
-      "name": "Twi",
-      "note": "Twi 盲文",
+      "name": "契维语（Twi）",
+      "note": "契维语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -4904,8 +4904,8 @@
     },
     {
       "code": "uk",
-      "name": "Ukrainian",
-      "note": "Ukrainian 盲文",
+      "name": "乌克兰语",
+      "note": "乌克兰语盲文",
       "cells": {
         "⠁": "а",
         "⠵": "з",
@@ -4954,7 +4954,7 @@
     },
     {
       "code": "ur-in",
-      "name": "Urdu (India)",
+      "name": "乌尔都语🇮🇳",
       "note": "乌尔都语（印度）盲文",
       "cells": {
         "⠜": "آ",
@@ -5013,7 +5013,7 @@
     },
     {
       "code": "ur-pk",
-      "name": "Urdu (Pakistan)",
+      "name": "乌尔都语🇵🇰",
       "note": "乌尔都语（巴基斯坦）盲文",
       "cells": {
         "⠁": "ا",
@@ -5082,8 +5082,8 @@
     },
     {
       "code": "uz",
-      "name": "Uzbek",
-      "note": "Uzbek 盲文",
+      "name": "乌兹别克语",
+      "note": "乌兹别克语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -5126,8 +5126,8 @@
     },
     {
       "code": "ve",
-      "name": "Venda",
-      "note": "Venda 盲文",
+      "name": "文达语（Venda）",
+      "note": "文达语盲文",
       "cells": {
         "⠁": "a",
         "⠅": "k",
@@ -5174,8 +5174,8 @@
     },
     {
       "code": "vi",
-      "name": "Vietnamese",
-      "note": "Vietnamese 盲文",
+      "name": "越南语",
+      "note": "越南语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -5227,8 +5227,8 @@
     },
     {
       "code": "xh",
-      "name": "IsiXhosa",
-      "note": "IsiXhosa 盲文",
+      "name": "科萨语",
+      "note": "科萨语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
@@ -5268,8 +5268,8 @@
     },
     {
       "code": "xon",
-      "name": "Konkomba",
-      "note": "Konkomba 盲文",
+      "name": "孔孔巴语（Konkomba）",
+      "note": "孔孔巴语盲文",
       "cells": {
         "⠁": "a",
         "⠊": "i",
@@ -5297,8 +5297,8 @@
     },
     {
       "code": "yo",
-      "name": "Yoruba",
-      "note": "Yoruba 盲文",
+      "name": "约鲁巴语",
+      "note": "约鲁巴语盲文",
       "cells": {
         "⠁": "a",
         "⠛": "g",
@@ -5335,8 +5335,8 @@
     },
     {
       "code": "zu",
-      "name": "Isizulu",
-      "note": "Isizulu 盲文",
+      "name": "祖鲁语",
+      "note": "祖鲁语盲文",
       "cells": {
         "⠁": "a",
         "⠓": "h",
